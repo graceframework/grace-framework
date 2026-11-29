@@ -57,6 +57,11 @@ abstract class ProfileResourcesProcessTask extends DefaultTask {
     @Optional
     @InputFiles
     @PathSensitive(PathSensitivity.RELATIVE)
+    abstract DirectoryProperty getHooksDir()
+
+    @Optional
+    @InputFiles
+    @PathSensitive(PathSensitivity.RELATIVE)
     abstract DirectoryProperty getSkeletonDir()
 
     @Optional
@@ -85,6 +90,11 @@ abstract class ProfileResourcesProcessTask extends DefaultTask {
             spec.into('features')
         }
 
+        CopySpec copyHooks = this.fileSystemOperations.copySpec { spec ->
+            spec.from(hooksDir)
+            spec.into('hooks')
+        }
+
         CopySpec copySkeleton = this.fileSystemOperations.copySpec { spec ->
             spec.from(skeletonDir)
             spec.into('skeleton')
@@ -96,7 +106,7 @@ abstract class ProfileResourcesProcessTask extends DefaultTask {
         }
 
         this.fileSystemOperations.sync { SyncSpec copy ->
-            copy.with(copyCommands, copyFeatures, copySkeleton, copyTemplates)
+            copy.with(copyCommands, copyFeatures, copyHooks, copySkeleton, copyTemplates)
             copy.into(destinationDir.dir('META-INF/grails-profile'))
         }
     }

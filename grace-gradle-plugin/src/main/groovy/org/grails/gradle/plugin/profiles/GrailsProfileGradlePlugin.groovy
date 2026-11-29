@@ -87,9 +87,10 @@ class GrailsProfileGradlePlugin implements Plugin<Project> {
 
         RegularFile profileYml = project.layout.projectDirectory.file('profile.yml')
         Directory commandsDir = project.layout.projectDirectory.dir('app/commands')
-        Directory templatesDir = project.layout.projectDirectory.dir('src/main/templates')
-        Directory skeletonsDir = project.layout.projectDirectory.dir('src/main/skeleton')
         Directory featuresDir = project.layout.projectDirectory.dir('app/features')
+        Directory hooksDir = project.layout.projectDirectory.dir('src/main/hooks')
+        Directory skeletonsDir = project.layout.projectDirectory.dir('src/main/skeleton')
+        Directory templatesDir = project.layout.projectDirectory.dir('src/main/templates')
 
         TaskContainer tasks = project.tasks
         TaskProvider<ProfileResourcesProcessTask> processProfileResources = tasks.register(PROCESS_PROFILE_RESOURCES_TASK_NAME,
@@ -98,6 +99,7 @@ class GrailsProfileGradlePlugin implements Plugin<Project> {
             task.setDescription('Processes the Grace Profile resources.')
             task.commandsDir.set(commandsDir)
             task.featuresDir.set(featuresDir)
+            task.hooksDir.set(hooksDir)
             task.skeletonDir.set(skeletonsDir)
             task.templatesDir.set(templatesDir)
             task.destinationDir.set(resourcesDir)
@@ -140,11 +142,17 @@ class GrailsProfileGradlePlugin implements Plugin<Project> {
             jar.from(commandsDir) { CopySpec spec ->
                 spec.into('commands')
             }
+            jar.from(featuresDir) { CopySpec spec ->
+                spec.into('features')
+            }
             jar.from(templatesDir) { CopySpec spec ->
                 spec.into('templates')
             }
             jar.from(skeletonsDir) { CopySpec spec ->
                 spec.into('skeleton')
+            }
+            jar.from(hooksDir) { CopySpec spec ->
+                spec.into('hooks')
             }
             if (profileYml.getAsFile().exists()) {
                 jar.from(profileYml)
