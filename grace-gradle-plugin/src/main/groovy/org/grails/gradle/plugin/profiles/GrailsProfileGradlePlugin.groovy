@@ -86,10 +86,10 @@ class GrailsProfileGradlePlugin implements Plugin<Project> {
         Provider<Directory> classesDir = project.layout.buildDirectory.dir('classes/profile')
 
         RegularFile profileYml = project.layout.projectDirectory.file('profile.yml')
-        Directory commandsDir = project.layout.projectDirectory.dir('commands')
-        Directory templatesDir = project.layout.projectDirectory.dir('templates')
-        Directory skeletonsDir = project.layout.projectDirectory.dir('skeleton')
-        Directory featuresDir = project.layout.projectDirectory.dir('features')
+        Directory commandsDir = project.layout.projectDirectory.dir('app/commands')
+        Directory templatesDir = project.layout.projectDirectory.dir('src/main/templates')
+        Directory skeletonsDir = project.layout.projectDirectory.dir('src/main/skeleton')
+        Directory featuresDir = project.layout.projectDirectory.dir('app/features')
 
         TaskContainer tasks = project.tasks
         TaskProvider<ProfileResourcesProcessTask> processProfileResources = tasks.register(PROCESS_PROFILE_RESOURCES_TASK_NAME,
