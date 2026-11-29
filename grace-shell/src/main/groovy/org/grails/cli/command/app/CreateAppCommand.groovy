@@ -227,7 +227,7 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
         if (!commandLine.hasOption(ENABLE_PREVIEW_FLAG)) {
             List<String> validAliases = this.description.flags.collect {it.aliases }
             commandLine.undeclaredOptions.each { String key, Object value ->
-                if (!key.startsWith('skip-') && !validAliases.contains(key) && !validFlags.contains(key)) {
+                if (!key.startsWith('skip-') && !key.startsWith('no-') && !validAliases.contains(key) && !validFlags.contains(key)) {
                     List possibleSolutions = validFlags.findAll { String flag ->
                         flag.substring(0, 2) == key.substring(0, 2)
                     }
@@ -254,7 +254,10 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
 
         List<String> skippedFeatures = commandLine.undeclaredOptions.collect { String key, Object value ->
             if (key.startsWith('skip-')) {
-                key.substring(5)
+                return key.substring(5)
+            }
+            else if (key.startsWith('no-')) {
+                return key.substring(3)
             }
         }
 
