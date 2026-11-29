@@ -191,8 +191,11 @@ abstract class ProfileCompilerTask extends AbstractCompile {
             profileData.put('templates', templates.sort())
         }
 
+        SortedMap<String, Object> orderedProfileMap = new TreeMap<>(new KeyComparator())
+        orderedProfileMap.putAll(profileData)
+
         this.profileFile.getAsFile().get().withWriter { BufferedWriter w ->
-            yaml.dump(profileData, w)
+            yaml.dump(orderedProfileMap, w)
         }
 
         if (groovySourceFiles) {
@@ -215,6 +218,28 @@ abstract class ProfileCompilerTask extends AbstractCompile {
                 compilationUnit.compile()
             }
         }
+    }
+
+    class KeyComparator implements Comparator<String> {
+
+        static final List<String> ORDERED_KEY = [
+                'name', 'version', 'description', 'extends',
+                'repositories', 'build', 'dependencies',
+                'commands', 'features', 'skeleton', 'templates', 'instructions'
+        ]
+
+        @Override
+        int compare(String key1, String key2) {
+            return getOrder(key1) <=> getOrder(key2)
+        }
+
+        int getOrder(String key) {
+            if (ORDERED_KEY.contains(key)) {
+                return ORDERED_KEY.indexOf(key)
+            }
+            else return Integer.MAX_VALUE
+        }
+
     }
 
 }
