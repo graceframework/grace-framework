@@ -1,5 +1,5 @@
 /*
- * Copyright 2004-2025 the original author or authors.
+ * Copyright 2004-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -47,10 +47,10 @@ class TaglibsGrailsPlugin extends Plugin implements Ordered {
     def version = GrailsUtil.getGrailsVersion()
     def dependsOn = [core: GrailsUtil.getGrailsVersion()]
 
-    def watchedResources = ["file:./plugins/*/grails-app/taglib/**/*TagLib.groovy",
-                            "file:./grails-app/taglib/**/*TagLib.groovy",
-                            "file:./plugins/*/app/taglib/**/*TagLib.groovy",
-                            "file:./app/taglib/**/*TagLib.groovy"]
+    def watchedResources = ["file:./plugins/*/grails-app/taglibs/**/*TagLib.groovy",
+                            "file:./grails-app/taglibs/**/*TagLib.groovy",
+                            "file:./plugins/*/app/taglibs/**/*TagLib.groovy",
+                            "file:./app/taglibs/**/*TagLib.groovy"]
 
     def providedArtefacts = [
             ApplicationTagLib,
