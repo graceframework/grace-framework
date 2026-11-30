@@ -99,7 +99,7 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
     public static final String BOOT_VERSION_FLAG = 'boot-version'
     public static final String PACKAGE_NAME_FLAG = 'package-name'
 
-    public static final String[] SUPPORT_SPRING_BOOT_VERSIONS = ['4.0', '4.1']
+    public static final String[] SUPPORT_SPRING_BOOT_VERSIONS = ['4.0', '4.1', '4.2']
 
     protected static final String UNZIP_PROJECT_TEMP_DIR = 'grace-project-'
     protected static final String UNZIP_TEMPLATE_TEMP_DIR = 'grace-template-'
