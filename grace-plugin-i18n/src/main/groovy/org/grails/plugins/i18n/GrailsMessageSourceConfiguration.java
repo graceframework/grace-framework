@@ -1,5 +1,5 @@
 /*
- * Copyright 2004-2023 the original author or authors.
+ * Copyright 2004-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,13 +15,14 @@
  */
 package org.grails.plugins.i18n;
 
+import java.nio.charset.StandardCharsets;
+
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.SearchStrategy;
 import org.springframework.boot.autoconfigure.context.MessageSourceAutoConfiguration;
-import org.springframework.boot.autoconfigure.context.MessageSourceProperties;
-import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.support.AbstractApplicationContext;
@@ -40,17 +41,12 @@ import org.grails.spring.context.support.PluginAwareResourceBundleMessageSource;
  * @since 2022.0.0
  */
 @AutoConfiguration(before = MessageSourceAutoConfiguration.class)
+@EnableConfigurationProperties(GrailsMessageSourceProperties.class)
 public class GrailsMessageSourceConfiguration {
 
     @Bean
-    @ConfigurationProperties(prefix = "grails.i18n")
-    public MessageSourceProperties grailsMessageSourceProperties() {
-        return new MessageSourceProperties();
-    }
-
-    @Bean
     @ConditionalOnMissingBean(name = AbstractApplicationContext.MESSAGE_SOURCE_BEAN_NAME, search = SearchStrategy.CURRENT)
-    public MessageSource messageSource(ObjectProvider<GrailsApplication> grailsApplication, MessageSourceProperties properties) {
+    public MessageSource messageSource(ObjectProvider<GrailsApplication> grailsApplication, GrailsMessageSourceProperties properties) {
         PluginAwareResourceBundleMessageSource messageSource = new PluginAwareResourceBundleMessageSource();
         Config config = grailsApplication.getIfAvailable().getConfig();
 
@@ -59,7 +55,7 @@ public class GrailsMessageSourceConfiguration {
             encoding = properties.getEncoding().name();
         }
         else {
-            encoding = config.getProperty(Settings.GSP_VIEW_ENCODING, "UTF-8");
+            encoding = config.getProperty(Settings.GSP_VIEW_ENCODING, StandardCharsets.UTF_8.name());
         }
 
         boolean gspEnableReload = config.getProperty(Settings.GSP_ENABLE_RELOAD, Boolean.class, false);
