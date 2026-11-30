@@ -1195,12 +1195,11 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
     @CompileDynamic
     protected void updateSpringDependencies(GrailsConsoleAntBuilder ant, String grailsVersion, String springBootVersion, File targetDirectory) {
         if (!springBootVersion || !(springBootVersion.substring(0, springBootVersion.lastIndexOf('.')) in SUPPORT_SPRING_BOOT_VERSIONS)) {
-            // Currently already upgraded to Spring Boot 3.5
+            // Currently already upgraded to Spring Boot 4.0
             return
         }
 
-        boolean isMilestoneVersion = springBootVersion.contains('M') || springBootVersion.contains('RC')
-        boolean isSnapshotVersion = springBootVersion.contains('SNAPSHOT')
+        boolean isSnapshotVersion = springBootVersion.endsWith('SNAPSHOT')
 
         ant.sequential {
             replace(file: 'buildSrc/build.gradle') {
@@ -1216,30 +1215,28 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
 group """
             }
 
-            if (isMilestoneVersion) {
+            if (isSnapshotVersion) {
                 replace(file: 'buildSrc/build.gradle') {
                     replacetoken 'mavenCentral()'
                     replacevalue '''mavenCentral()
-    maven { url = 'https://repo.spring.io/milestone' }'''
+    maven {
+        url = 'https://repo.spring.io/snapshot'
+
+        mavenContent {
+            snapshotsOnly()
+        }
+    }'''
                 }
                 replace(file: 'build.gradle') {
                     replacetoken 'mavenCentral()'
                     replacevalue '''mavenCentral()
-    maven { url = 'https://repo.spring.io/milestone' }'''
-                }
-            }
-            else if (isSnapshotVersion) {
-                replace(file: 'buildSrc/build.gradle') {
-                    replacetoken 'mavenCentral()'
-                    replacevalue '''mavenCentral()
-    maven { url = 'https://repo.spring.io/milestone' }
-    maven { url = 'https://repo.spring.io/snapshot' }'''
-                }
-                replace(file: 'build.gradle') {
-                    replacetoken 'mavenCentral()'
-                    replacevalue '''mavenCentral()
-    maven { url = 'https://repo.spring.io/milestone' }
-    maven { url = 'https://repo.spring.io/snapshot' }'''
+    maven {
+        url = 'https://repo.spring.io/snapshot'
+
+        mavenContent {
+            snapshotsOnly()
+        }
+    }'''
                 }
             }
         }
