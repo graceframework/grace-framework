@@ -32,6 +32,7 @@ import org.yaml.snakeyaml.Yaml
 import org.yaml.snakeyaml.constructor.SafeConstructor
 
 import grails.io.IOUtils
+import grails.util.BuildSettings
 import grails.util.CosineSimilarity
 
 import org.grails.build.parsing.CommandLine
@@ -86,6 +87,7 @@ abstract class AbstractProfile implements Profile {
     protected String description = ''
     protected String instructions = ''
     protected String version = ''
+    protected String grailsVersion = ''
 
     AbstractProfile(Resource profileDir) {
         this(profileDir, AbstractProfile.getClassLoader())
@@ -101,8 +103,14 @@ abstract class AbstractProfile implements Profile {
         name
     }
 
+    @Override
     String getVersion() {
         version
+    }
+
+    @Override
+    String getGrailsVersion() {
+        grailsVersion
     }
 
     protected void initialize() {
@@ -111,6 +119,7 @@ abstract class AbstractProfile implements Profile {
 
         name = profileConfig.get('name')?.toString()
         version = profileConfig.get('version')?.toString() ?: getProfileVersion(profileDir)
+        grailsVersion = profileConfig.get('grailsVersion')?.toString() ?: (BuildSettings.package.implementationVersion + " > *")
         description = profileConfig.get('description')?.toString() ?: ''
         instructions = profileConfig.get('instructions')?.toString() ?: ''
 

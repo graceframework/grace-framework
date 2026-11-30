@@ -48,6 +48,7 @@ import org.yaml.snakeyaml.representer.Representer
 
 import org.grails.cli.profile.commands.script.GroovyScriptCommand
 import org.grails.cli.profile.commands.script.GroovyScriptCommandTransform
+import org.grails.gradle.plugin.util.BuildSettings
 
 /**
  * Compiles the classes for a profile
@@ -63,6 +64,7 @@ abstract class ProfileCompilerTask extends AbstractCompile {
     public static final String DEFAULT_COMPATIBILITY = '17'
     public static final String PROFILE_NAME = 'name'
     public static final String PROFILE_VERSION = 'version'
+    public static final String PROFILE_GRAILS_VERSION = 'grailsVersion'
     public static final String PROFILE_COMMANDS = 'commands'
 
     private final ObjectFactory objectFactory
@@ -129,6 +131,10 @@ abstract class ProfileCompilerTask extends AbstractCompile {
 
         profileData.put(PROFILE_NAME, projectName.get())
         profileData.put(PROFILE_VERSION, projectVersion.get())
+
+        if (!profileData.get(PROFILE_GRAILS_VERSION)) {
+            profileData.put(PROFILE_GRAILS_VERSION, "${BuildSettings.package.implementationVersion} > *".toString())
+        }
 
         this.profileFile.getAsFile().get().parentFile.mkdirs()
 
@@ -229,7 +235,7 @@ abstract class ProfileCompilerTask extends AbstractCompile {
     class KeyComparator implements Comparator<String> {
 
         static final List<String> ORDERED_KEY = [
-                'name', 'version', 'description', 'extends',
+                'name', 'version', 'grailsVersion', 'description', 'extends',
                 'repositories', 'build', 'dependencies',
                 'commands', 'features', 'skeleton', 'templates', 'instructions'
         ]

@@ -95,6 +95,7 @@ class ProfileInfoCommand extends ArgumentCompletingCommand implements GlobalComm
         else {
             console.log("Profile: ${profile.name}")
             console.log("Version: ${profile.version}")
+            console.log("Grails Version: ${profile.grailsVersion}")
             console.log("Extends: ${profile.extends*.name.join(', ')}")
             console.log("Description: ${profile.description}")
             console.log('')

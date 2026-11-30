@@ -51,6 +51,11 @@ public interface Profile {
     String getVersion();
 
     /**
+     * @return The Grails version of the profile
+     */
+    String getGrailsVersion();
+
+    /**
      * @return The description of the profile
      */
     String getDescription();
