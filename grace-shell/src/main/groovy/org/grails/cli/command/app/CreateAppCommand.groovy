@@ -1221,7 +1221,7 @@ group """
                 fileset dir: "app/boot", includes: "**/Bootstrap.groovy"
             }
             delete dir: "app/services"
-            delete dir: "app/taglib"
+            delete dir: "app/taglibs"
             delete dir: "app/utils"
             delete dir: "app/views"
             delete dir: "db"
