@@ -32,7 +32,6 @@ import org.yaml.snakeyaml.Yaml
 import org.yaml.snakeyaml.constructor.SafeConstructor
 
 import grails.io.IOUtils
-import grails.util.BuildSettings
 import grails.util.CosineSimilarity
 
 import org.grails.build.parsing.CommandLine
@@ -86,7 +85,7 @@ abstract class AbstractProfile implements Profile {
     protected ExclusionDependencySelector exclusionDependencySelector = new ExclusionDependencySelector()
     protected String description = ''
     protected String instructions = ''
-    protected String version = BuildSettings.package.implementationVersion
+    protected String version = ''
 
     AbstractProfile(Resource profileDir) {
         this(profileDir, AbstractProfile.getClassLoader())
@@ -95,25 +94,6 @@ abstract class AbstractProfile implements Profile {
     AbstractProfile(Resource profileDir, ClassLoader classLoader) {
         this.classLoader = classLoader
         this.profileDir = profileDir
-
-        URL url = profileDir.getURL()
-        File jarFile = IOUtils.findJarFile(url)
-        Pattern pattern = ~/.+-(\d.+)\.jar/
-
-        String path
-        if (jarFile != null) {
-            path = jarFile.name
-        }
-        else if (url != null) {
-            String p = url.path
-            path = p.substring(0, p.indexOf('.jar') + 4)
-        }
-        if (path) {
-            Matcher matcher = pattern.matcher(path as CharSequence)
-            if (matcher.matches()) {
-                this.version = matcher.group(1)
-            }
-        }
     }
 
     @Override
@@ -130,6 +110,7 @@ abstract class AbstractProfile implements Profile {
         Map<String, Object> profileConfig = new Yaml(new SafeConstructor(new LoaderOptions())).<Map<String, Object>> load(profileYml.getInputStream())
 
         name = profileConfig.get('name')?.toString()
+        version = profileConfig.get('version')?.toString() ?: getProfileVersion(profileDir)
         description = profileConfig.get('description')?.toString() ?: ''
         instructions = profileConfig.get('instructions')?.toString() ?: ''
 
@@ -546,6 +527,29 @@ abstract class AbstractProfile implements Profile {
 
     List<String> getSkeletonExcludes() {
         this.skeletonExcludes
+    }
+
+    private static String getProfileVersion(Resource profileDir) {
+        URL url = profileDir.getURL()
+        File jarFile = IOUtils.findJarFile(url)
+        Pattern pattern = ~/.+-(\d.+)\.jar/
+
+        String version = ''
+        String path
+        if (jarFile != null) {
+            path = jarFile.name
+        }
+        else if (url != null) {
+            String p = url.path
+            path = p.substring(0, p.indexOf('.jar') + 4)
+        }
+        if (path) {
+            Matcher matcher = pattern.matcher(path as CharSequence)
+            if (matcher.matches()) {
+                version = matcher.group(1)
+            }
+        }
+        return version
     }
 
 }

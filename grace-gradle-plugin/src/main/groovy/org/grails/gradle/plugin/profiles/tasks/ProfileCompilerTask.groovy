@@ -62,12 +62,16 @@ abstract class ProfileCompilerTask extends AbstractCompile {
 
     public static final String DEFAULT_COMPATIBILITY = '17'
     public static final String PROFILE_NAME = 'name'
+    public static final String PROFILE_VERSION = 'version'
     public static final String PROFILE_COMMANDS = 'commands'
 
     private final ObjectFactory objectFactory
 
     @Input
     abstract Property<String> getProjectName()
+
+    @Input
+    abstract Property<String> getProjectVersion()
 
     @Optional
     @InputFile
@@ -102,6 +106,7 @@ abstract class ProfileCompilerTask extends AbstractCompile {
         setSourceCompatibility(DEFAULT_COMPATIBILITY)
         setTargetCompatibility(DEFAULT_COMPATIBILITY)
         getProjectName().convention(project.provider(project::getName))
+        getProjectVersion().convention(project.provider { project.getVersion()?.toString() })
         getProfileConfig().set(getDestinationDirectory().file('META-INF/grails-profile/profile.yml'))
     }
 
@@ -123,6 +128,7 @@ abstract class ProfileCompilerTask extends AbstractCompile {
         }
 
         profileData.put(PROFILE_NAME, projectName.get())
+        profileData.put(PROFILE_VERSION, projectVersion.get())
 
         this.profileFile.getAsFile().get().parentFile.mkdirs()
 
