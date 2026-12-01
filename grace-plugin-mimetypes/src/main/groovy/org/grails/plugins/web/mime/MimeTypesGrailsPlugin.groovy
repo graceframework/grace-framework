@@ -1,5 +1,5 @@
 /*
- * Copyright 2004-2019 the original author or authors.
+ * Copyright 2004-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,24 +13,30 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.grails.plugins.web.mime;
+package org.grails.plugins.web.mime
 
-import groovy.lang.Closure;
+import groovy.transform.CompileStatic
+
+import grails.plugins.Plugin
+import grails.util.GrailsUtil
 
 /**
  * Provides content negotiation capabilities to Grails via a new withFormat method on controllers
  * as well as a format property on the HttpServletRequest instance.
  *
  * @author Graeme Rocher
+ * @author Michael Yan
  * @since 1.0
- * @deprecated Use {@link MimeTypesConfiguration} instead
  */
-@Deprecated
-class MimeTypesGrailsPlugin extends AbstractMimeTypesGrailsPlugin {
+@CompileStatic
+class MimeTypesGrailsPlugin extends Plugin {
 
-    @Override
-    public Closure doWithSpring() {
-        return super.doWithSpring();
-    }
+    def version = GrailsUtil.getGrailsVersion()
+    def grailsVersion = '2024.0.0 > *'
+    def title = 'MimeTypes Plugin'
+    def description = 'Provides content negotiation capabilities via a new withFormat method on controllers.'
+
+    def dependsOn = [core: version, controllers: version]
+    def observe = ['controllers']
 
 }
