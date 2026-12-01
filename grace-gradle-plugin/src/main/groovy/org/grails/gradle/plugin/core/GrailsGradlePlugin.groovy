@@ -257,27 +257,59 @@ class GrailsGradlePlugin extends GroovyPlugin {
     }
 
     protected void configureGrailsSourceDirs(Project project) {
-        List<File> grailsSourceDirs = []
-        List<File> grailsResourceDirs = []
+        Set<File> grailsSourceDirs = new HashSet<>()
+        Set<File> grailsResourceDirs = new HashSet<>()
         project.afterEvaluate {
             GrailsExtension grailsExtension = project.extensions.getByType(GrailsExtension)
             String grailsAppPath = SourceSets.resolveGrailsAppPath(project)
             String[] grailsAppSourceDirs = grailsExtension.appSourceDirs
             String[] grailsAppResourceDirs = grailsExtension.appResourceDirs
+            String[] sourceDirs = grailsExtension.sourceDirs
+            String[] resourceDirs = grailsExtension.resourceDirs
+
             if (grailsAppPath) {
                 for (String f in grailsAppSourceDirs) {
-                    File subdir = project.file("${grailsAppPath}/${f}")
-                    if (!subdir.hidden && !subdir.name.startsWith('.')) {
-                        grailsSourceDirs.add(subdir)
+                    File sourceDir = project.file("${grailsAppPath}/${f}")
+                    if (sourceDir.exists() && !sourceDir.hidden && !sourceDir.name.startsWith('.')) {
+                        grailsSourceDirs.add(sourceDir)
                     }
                 }
                 for (String f in grailsAppResourceDirs) {
-                    grailsResourceDirs.add(project.file("${grailsAppPath}/${f}"))
+                    File resourceDir = project.file("${grailsAppPath}/${f}")
+                    if (resourceDir.exists() && !resourceDir.hidden && !resourceDir.name.startsWith('.')) {
+                        grailsResourceDirs.add(resourceDir)
+                    }
                 }
-                grailsSourceDirs.add(project.file('src/main/groovy'))
-                grailsResourceDirs.add(project.file('src/main/resources'))
-                SourceSet mainSourceSet = project.extensions.getByType(JavaPluginExtension).getSourceSets().getByName(SourceSet.MAIN_SOURCE_SET_NAME)
+            }
+
+            for (String dir in sourceDirs) {
+                File sourceDir = project.file(dir)
+                if (sourceDir.exists() && !sourceDir.hidden && !sourceDir.name.startsWith('.')) {
+                    grailsSourceDirs.add(sourceDir)
+                }
+            }
+            for (String dir in resourceDirs) {
+                File resourceDir = project.file(dir)
+                if (resourceDir.exists() && !resourceDir.hidden && !resourceDir.name.startsWith('.')) {
+                    grailsResourceDirs.add(resourceDir)
+                }
+            }
+
+            SourceSet mainSourceSet = project.extensions.getByType(JavaPluginExtension).getSourceSets().getByName(SourceSet.MAIN_SOURCE_SET_NAME)
+            File mainGroovySourceDir = project.file('src/main/groovy')
+            File mainResourceDir = project.file('src/main/resources')
+            if (mainGroovySourceDir.exists()) {
+                grailsSourceDirs.add(mainGroovySourceDir)
+            }
+            if (mainResourceDir.exists()) {
+                grailsResourceDirs.add(mainResourceDir)
+            }
+            if (grailsSourceDirs) {
+                println 'grailsSourceDirs=' + grailsSourceDirs.join(', ')
                 mainSourceSet.extensions.getByType(GroovySourceDirectorySet).setSrcDirs(grailsSourceDirs)
+            }
+            if (grailsResourceDirs) {
+                println 'grailsResourceDirs=' + grailsResourceDirs.join(', ')
                 mainSourceSet.getResources().setSrcDirs(grailsResourceDirs)
             }
         }
