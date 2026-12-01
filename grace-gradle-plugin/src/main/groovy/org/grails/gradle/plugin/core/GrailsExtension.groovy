@@ -44,14 +44,36 @@ class GrailsExtension {
     /**
      * The default app source directories,
      * eg. 'boot', 'commands', 'controllers', 'domain', 'services', 'taglibs', 'util'.
+     *
+     * @deprecated since 2024.2.0 in favor of {@links sourceDirs}
      */
+    @Deprecated(since = '2024.2.0', forRemoval = true)
     String[] appSourceDirs = ['boot', 'commands', 'controllers', 'domain', 'services', 'taglibs', 'util']
 
     /**
      * The default app resource directories,
      * eg. 'i18n', 'conf'.
+     *
+     * @deprecated since 2024.2.0 in favor of {@links resourceDirs}
      */
-    String[] appResourceDirs = ['i18n', 'conf']
+    @Deprecated(since = '2024.2.0', forRemoval = true)
+    String[] appResourceDirs = ['app/i18n', 'app/conf']
+
+    /**
+     * The default app source directories,
+     * eg. 'app/boot', 'app/commands', 'app/controllers', 'app/domain', 'app/services', 'app/taglibs', 'app/util'.
+     *
+     * @since 2024.2.0
+     */
+    String[] sourceDirs = ['app/boot', 'app/commands', 'app/controllers', 'app/domain', 'app/services', 'app/taglibs', 'app/util']
+
+    /**
+     * The default app resource directories,
+     * eg. 'app/i18n', 'app/conf'.
+     *
+     * @since 2024.2.0
+     */
+    String[] resourceDirs = ['app/i18n', 'app/conf']
 
     /**
      * Whether to invoke native2ascii on resource bundles
