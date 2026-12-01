@@ -305,11 +305,9 @@ class GrailsGradlePlugin extends GroovyPlugin {
                 grailsResourceDirs.add(mainResourceDir)
             }
             if (grailsSourceDirs) {
-                println 'grailsSourceDirs=' + grailsSourceDirs.join(', ')
                 mainSourceSet.extensions.getByType(GroovySourceDirectorySet).setSrcDirs(grailsSourceDirs)
             }
             if (grailsResourceDirs) {
-                println 'grailsResourceDirs=' + grailsResourceDirs.join(', ')
                 mainSourceSet.getResources().setSrcDirs(grailsResourceDirs)
             }
         }
