@@ -78,9 +78,18 @@ abstract class AbstractJarProfileRepository implements ProfileRepository {
         DEFAULT_PROFILE_GROUPID
     }
 
+    @Override
     Artifact getProfileArtifact(String profileName) {
         if (profileName.contains(':')) {
-            return new DefaultArtifact(profileName)
+            String coords
+            int size = profileName.split(':').size()
+            if (size > 2) {
+                coords = profileName
+            }
+            else {
+                coords = getDefaultGroupId() + ':' + profileName
+            }
+            return new DefaultArtifact(coords)
         }
 
         String groupId = getDefaultGroupId()

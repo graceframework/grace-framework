@@ -88,7 +88,15 @@ class MavenProfileRepository extends AbstractJarProfileRepository {
         String profileShortName = profileName
         String profileVersion = ''
         if (profileName.contains(':')) {
-            def art = new DefaultArtifact(profileName)
+            String coords
+            int size = profileName.split(':').size()
+            if (size > 2) {
+                coords = profileName
+            }
+            else {
+                coords = getDefaultGroupId() + ':' + profileName
+            }
+            def art = new DefaultArtifact(coords)
             profileShortName = art.artifactId
             profileVersion = art.version
         }
