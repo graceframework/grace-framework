@@ -1,5 +1,5 @@
 /*
- * Copyright 2022-2025 the original author or authors.
+ * Copyright 2022-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,19 +16,21 @@
 package org.grails.boot.devtools;
 
 import java.io.File;
-import java.util.Arrays;
 
+import groovy.lang.Binding;
+import groovy.lang.GroovyShell;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.codehaus.groovy.control.CompilationUnit;
 import org.codehaus.groovy.control.CompilerConfiguration;
+import org.codehaus.groovy.control.Phases;
+import org.codehaus.groovy.control.customizers.ImportCustomizer;
 
-import grails.compiler.ast.ClassInjector;
 import grails.util.BuildSettings;
 import grails.util.Environment;
 
 import org.grails.boot.internal.JavaCompiler;
-import org.grails.compiler.injection.AbstractGrailsArtefactTransformer;
+import org.grails.compiler.injection.GrailsAwareClassLoader;
 import org.grails.compiler.injection.GrailsAwareInjectionOperation;
 import org.grails.io.support.GrailsResourceUtils;
 
@@ -42,42 +44,21 @@ public class GrailsSourceCompiler {
 
     private static final Log logger = LogFactory.getLog(GrailsSourceCompiler.class);
 
-    private static final String SOURCE_MAIN_JAVA = "src/main/java";
-    private static final String SOURCE_MAIN_GROOVY = "src/main/groovy";
-
-    GrailsSourceCompiler() {
+    public GrailsSourceCompiler() {
     }
 
     public void compile(File changedFile) {
-        if (!(changedFile.getName().endsWith(".java") || changedFile.getName().endsWith(".groovy"))) {
+        String changedPath = changedFile.getPath();
+        String basePath = BuildSettings.BASE_DIR.getAbsolutePath();
+        if (!changedPath.startsWith(basePath) || (!changedFile.getName().endsWith(".java") && !changedFile.getName().endsWith(".groovy"))) {
             return;
         }
+
         Environment environment = Environment.getCurrent();
         String location = environment.getReloadLocation();
 
         CompilerConfiguration compilerConfig = new CompilerConfiguration();
         compilerConfig.setTargetDirectory(new File(location, BuildSettings.BUILD_CLASSES_PATH));
-
-        String grailsAppPath = BuildSettings.GRAILS_APP_PATH;
-        String changedPath = changedFile.getPath();
-
-        File appDir = null;
-        boolean sourceFileChanged = false;
-        for (String dir : Arrays.asList(grailsAppPath, SOURCE_MAIN_JAVA, SOURCE_MAIN_GROOVY)) {
-            String changedDir = File.separator + dir;
-            if (changedPath.contains(changedDir)) {
-                appDir = new File(changedPath.substring(0, changedPath.indexOf(changedDir)));
-                sourceFileChanged = true;
-                break;
-            }
-        }
-
-        if (!sourceFileChanged) {
-            return;
-        }
-
-        String baseFileLocation = appDir.getAbsolutePath();
-        compilerConfig.setTargetDirectory(new File(baseFileLocation, BuildSettings.BUILD_CLASSES_PATH));
 
         if (logger.isDebugEnabled()) {
             logger.debug(String.format("Recompiling changed file... [%s]",
@@ -99,14 +80,27 @@ public class GrailsSourceCompiler {
     }
 
     private void compileGroovyFile(CompilerConfiguration compilerConfig, File changedFile) {
-        ClassInjector[] classInjectors = GrailsAwareInjectionOperation.getClassInjectors();
-        for (ClassInjector classInjector : classInjectors) {
-            if (classInjector instanceof AbstractGrailsArtefactTransformer) {
-                ((AbstractGrailsArtefactTransformer) classInjector).clearCachedState();
+        Binding binding = new Binding();
+        binding.setVariable("configuration", compilerConfig);
+        CompilerConfiguration configuratorConfig = new CompilerConfiguration();
+        ImportCustomizer customizer = new ImportCustomizer();
+        customizer.addStaticStars("org.codehaus.groovy.control.customizers.builder.CompilerCustomizationBuilder");
+        configuratorConfig.addCompilationCustomizers(customizer);
+
+        GroovyShell shell = new GroovyShell(binding, configuratorConfig);
+        File configScript = new File(BuildSettings.TARGET_DIR, "config.groovy");
+        if (configScript.exists()) {
+            try {
+                shell.evaluate(configScript);
+            }
+            catch (Exception e) {
+                logger.error("Could not execute Groovy compiler configuration script: " + configScript.getAbsolutePath(), e);
             }
         }
-        // only one change, just to a simple recompile and propagate the change
-        CompilationUnit unit = new CompilationUnit(compilerConfig);
+
+        GrailsAwareClassLoader classLoader = new GrailsAwareClassLoader(Thread.currentThread().getContextClassLoader(), compilerConfig, true);
+        CompilationUnit unit = new CompilationUnit(compilerConfig, null, classLoader);
+        unit.addPhaseOperation(new GrailsAwareInjectionOperation(unit), Phases.CANONICALIZATION);
         unit.addSource(changedFile);
         unit.compile();
     }
