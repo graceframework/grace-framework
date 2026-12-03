@@ -4,7 +4,7 @@
 base = "2025.0.0-M1"
 plugin = "2025.0.0-M1"
 profile = "2025.0.0-M1"
-rest-api = "2024.2.1"
+rest-api = "2025.0.0-M1"
 starter = "2024.2.1"
 web = "2024.2.1"
 web-plugin = "2024.2.1"
