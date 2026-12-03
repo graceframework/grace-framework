@@ -2,7 +2,7 @@
 
 [profiles]
 base = "2024.2.1"
-plugin = "2024.2.0"
+plugin = "2024.2.1"
 profile = "2024.2.0"
 rest-api = "2024.2.0"
 starter = "2024.2.0"
