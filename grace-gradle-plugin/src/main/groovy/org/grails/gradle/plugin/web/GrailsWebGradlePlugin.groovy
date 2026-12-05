@@ -1,5 +1,5 @@
 /*
- * Copyright 2015-2025 the original author or authors.
+ * Copyright 2015-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -73,6 +73,13 @@ class GrailsWebGradlePlugin extends GrailsGradlePlugin {
         SourceSet mainSourceSet = sourceSets.getByName(SourceSet.MAIN_SOURCE_SET_NAME)
         project.tasks.named(mainSourceSet.processResourcesTaskName, Copy).configure { Copy copy ->
             copy.setDuplicatesStrategy(DuplicatesStrategy.INCLUDE)
+            copy.from(project.relativePath('app/views')) { CopySpec spec ->
+                spec.into('views')
+                spec.includeEmptyDirs = false
+                spec.exclude('**/*.gsp')
+                spec.exclude('**/*.gson')
+                spec.exclude('**/*.gml')
+            }
             copy.from(project.relativePath('src/main/templates')) { CopySpec spec ->
                 spec.into('templates')
                 spec.include('**/*.gsp')

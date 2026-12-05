@@ -181,6 +181,7 @@ class GrailsPluginGradlePlugin extends GrailsGradlePlugin {
         File resourcesDir = mainSourceSet.getOutput().getResourcesDir()
         Directory commandsDir = project.layout.projectDirectory.dir('src/main/scripts')
         Directory templatesDir = project.layout.projectDirectory.dir('src/main/templates')
+        Directory viewsDir = project.layout.projectDirectory.dir('app/views')
 
         TaskProvider<ProcessPluginResourcesTask> processPluginResources = project.tasks.register(PROCESS_PLUGIN_RESOURCES_TASK_NAME,
                 ProcessPluginResourcesTask) { ProcessPluginResourcesTask task ->
@@ -205,6 +206,13 @@ class GrailsPluginGradlePlugin extends GrailsGradlePlugin {
                 spec.include('**/messages*.properties')
                 spec.filter(ReplaceTokens, tokens: replaceTokens)
                 spec.filter(EscapeUnicode)
+            }
+            copy.from(viewsDir) { CopySpec spec ->
+                spec.includeEmptyDirs = false
+                spec.into('views')
+                spec.exclude('**/*.gsp')
+                spec.exclude('**/*.gson')
+                spec.exclude('**/*.gml')
             }
         }
     }
