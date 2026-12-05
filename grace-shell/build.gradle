@@ -57,6 +57,11 @@ dependencies {
     implementation libs.spring.boot, {
         exclude group: "io.micrometer"
     }
+    implementation libs.spring.boot.jdbc, {
+        exclude group: "org.springframework.boot", module: "spring-boot-persistence"
+        exclude group: "org.springframework.boot", module: "spring-boot-sql"
+        exclude group: "org.springframework.boot", module: "spring-boot-transaction"
+    }
     compileOnly libs.spring.web, {
         exclude group: "io.micrometer"
     }
@@ -64,6 +69,9 @@ dependencies {
     api libs.jline
     api libs.slf4j.api
     api libs.slf4j.jcl
+    dependenciesBom libs.spring.boot.dependencies, {
+        artifact { type = 'pom' }
+    }
     dependenciesBom project(path: ":grace-bom", configuration: 'effectiveBom')
     implementation(libs.maven.resolver.impl)
     implementation(libs.maven.resolver.provider)

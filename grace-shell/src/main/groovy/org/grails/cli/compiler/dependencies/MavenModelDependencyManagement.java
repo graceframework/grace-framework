@@ -1,5 +1,5 @@
 /*
- * Copyright 2012-2025 the original author or authors.
+ * Copyright 2012-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -33,6 +33,9 @@ import org.grails.cli.compiler.dependencies.Dependency.Exclusion;
  * @since 2022.1.0
  */
 public class MavenModelDependencyManagement implements DependencyManagement {
+
+    public static final String MAVEN_CENTRAL = "https://repo1.maven.org/maven2/";
+    public static final String SONATYPE_REPO_SNAPSHOT = "https://central.sonatype.com/repository/maven-snapshots/";
 
     private final Properties properties;
 
