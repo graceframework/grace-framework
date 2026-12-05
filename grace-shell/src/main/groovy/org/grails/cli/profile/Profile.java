@@ -46,6 +46,11 @@ public interface Profile {
     String getName();
 
     /**
+     * @return The group name of the profile
+     */
+    String getGroup();
+
+    /**
      * @return The version of the profile
      */
     String getVersion();

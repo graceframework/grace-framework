@@ -63,6 +63,7 @@ abstract class AbstractProfile implements Profile {
 
     protected final Resource profileDir
     protected String name
+    protected String group
     protected List<Profile> parentProfiles
     protected Map<String, Command> commandsByName
     protected NavigableMap navigableConfig
@@ -104,6 +105,11 @@ abstract class AbstractProfile implements Profile {
     }
 
     @Override
+    String getGroup() {
+        group
+    }
+
+    @Override
     String getVersion() {
         version
     }
@@ -118,6 +124,7 @@ abstract class AbstractProfile implements Profile {
         Map<String, Object> profileConfig = new Yaml(new SafeConstructor(new LoaderOptions())).<Map<String, Object>> load(profileYml.getInputStream())
 
         name = profileConfig.get('name')?.toString()
+        group = profileConfig.get('group')?.toString()
         version = profileConfig.get('version')?.toString() ?: getProfileVersion(profileDir)
         grailsVersion = profileConfig.get('grailsVersion')?.toString() ?: (BuildSettings.package.implementationVersion + " > *")
         description = profileConfig.get('description')?.toString() ?: ''

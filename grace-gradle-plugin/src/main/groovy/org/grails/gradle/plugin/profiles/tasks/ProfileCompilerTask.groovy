@@ -63,6 +63,7 @@ abstract class ProfileCompilerTask extends AbstractCompile {
 
     public static final String DEFAULT_COMPATIBILITY = '17'
     public static final String PROFILE_NAME = 'name'
+    public static final String PROFILE_GROUP = 'group'
     public static final String PROFILE_VERSION = 'version'
     public static final String PROFILE_GRAILS_VERSION = 'grailsVersion'
     public static final String PROFILE_COMMANDS = 'commands'
@@ -71,6 +72,9 @@ abstract class ProfileCompilerTask extends AbstractCompile {
 
     @Input
     abstract Property<String> getProjectName()
+
+    @Input
+    abstract Property<String> getProjectGroup()
 
     @Input
     abstract Property<String> getProjectVersion()
@@ -108,6 +112,7 @@ abstract class ProfileCompilerTask extends AbstractCompile {
         setSourceCompatibility(DEFAULT_COMPATIBILITY)
         setTargetCompatibility(DEFAULT_COMPATIBILITY)
         getProjectName().convention(project.provider(project::getName))
+        getProjectGroup().convention(project.provider { project.getGroup()?.toString() })
         getProjectVersion().convention(project.provider { project.getVersion()?.toString() })
         getProfileConfig().set(getDestinationDirectory().file('META-INF/grails-profile/profile.yml'))
     }
@@ -130,6 +135,7 @@ abstract class ProfileCompilerTask extends AbstractCompile {
         }
 
         profileData.put(PROFILE_NAME, projectName.get())
+        profileData.put(PROFILE_GROUP, projectGroup.get())
         profileData.put(PROFILE_VERSION, projectVersion.get())
 
         if (!profileData.get(PROFILE_GRAILS_VERSION)) {
@@ -235,7 +241,7 @@ abstract class ProfileCompilerTask extends AbstractCompile {
     class KeyComparator implements Comparator<String> {
 
         static final List<String> ORDERED_KEY = [
-                'name', 'version', 'grailsVersion', 'description', 'extends',
+                'name', 'group', 'version', 'grailsVersion', 'description', 'extends',
                 'repositories', 'build', 'dependencies',
                 'commands', 'features', 'skeleton', 'templates', 'instructions'
         ]
