@@ -378,10 +378,12 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
         List<Feature> features = cmd.minimal ? [] : evaluateFeatures(profileInstance, cmd.features, cmd.skippedFeatures, cmd.console)
         List<String> featureNames = features*.name
 
-        Map<String, String> variables = initializeVariables(appName, groupName, defaultPackageName, profileInstance.name, features, cmd.template, cmd.grailsVersion)
         Map<String, String> args = new HashMap<>()
         args.putAll(cmd.args)
         args.put(FEATURES_FLAG, featureNames?.join(','))
+
+        Map<String, String> variables = initializeVariables(appName, groupName, defaultPackageName, profileInstance.name, profileInstance,
+                features, args, cmd.template, cmd.grailsVersion)
 
         Project project = createAntProject(cmd.appName, projectTargetDirectory, variables, args, console, cmd.verbose, cmd.quiet)
         GrailsConsoleAntBuilder ant = new GrailsConsoleAntBuilder(project)
@@ -607,7 +609,7 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
             }
         }
 
-        replaceBuildTokens(ant, profileName, profileInstance, features, variables, args, grailsVersion, projectTargetDirectory)
+        replaceBuildTokens(ant, variables, projectTargetDirectory)
     }
 
     @CompileStatic(TypeCheckingMode.SKIP)
@@ -925,7 +927,7 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
 
             ant.chmod(dir: targetDirectory, includes: executablePatterns.join(' '), perm: 'u+x')
 
-            replaceBuildTokens(ant, profileName, profile, features, variables, args, grailsVersion, targetDirectory)
+            replaceBuildTokens(ant, variables, targetDirectory)
 
             if (!verbose && !quiet) {
                 ant.setLoggerLevel(Project.MSG_INFO)
@@ -1020,131 +1022,28 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
     }
 
     @CompileDynamic
-    protected void replaceBuildTokens(GrailsConsoleAntBuilder ant, String profileName, Profile profile,
-                                      List<Feature> features, Map<String, String> variables, Map<String, String> args,
-                                      String grailsVersion, File targetDirectory) {
-        boolean isSnapshotVersion = GrailsVersion.current().snapshot
-        String ln = System.getProperty('line.separator')
-
-        Closure repositoryUrl = { int spaces, String repo ->
-            repo.startsWith('http') ? "${' ' * spaces}maven { url \"${repo}\" }" : "${' ' * spaces}${repo}"
-        }
-        List<String> repositoryUrls = profile.repositories.sort().reverse()
-        if (GrailsVersion.version(grailsVersion).snapshot) {
-            repositoryUrls.add(0, """maven {
-        name = 'Maven Central Portal Snapshots'
-        url = 'https://central.sonatype.com/repository/maven-snapshots/'
-
-        mavenContent {
-            snapshotsOnly()
-        }
-    }""")
-        }
-        if (isSnapshotVersion) {
-            repositoryUrls.add(0, 'mavenLocal()')
-        }
-        String repositories = repositoryUrls.collect(repositoryUrl.curry(4)).unique().join(ln)
-
-        List<Dependency> profileDependencies = profile.dependencies
-        List<Dependency> dependencies = profileDependencies.findAll { Dependency dep ->
-            dep.scope != 'build'
-        }
-        List<Dependency> buildDependencies = profileDependencies.findAll { Dependency dep ->
-            dep.scope == 'build'
-        }
-
-        for (Feature f in features) {
-            dependencies.addAll f.dependencies.findAll { Dependency dep -> dep.scope != 'build' }
-            buildDependencies.addAll f.dependencies.findAll { Dependency dep -> dep.scope == 'build' }
-        }
-
-        List<String> featureNames = features*.name
-        if (featureNames?.contains('hibernate')) {
-            dependencies.add(new Dependency(Databases.getDriverArtifact(args['database']), 'runtime'))
-        }
-
-        dependencies.add(new Dependency(this.profileRepository.getProfileArtifact(profileName), 'profile'))
-
-        dependencies = dependencies.unique()
-
-        List<GradleDependency> gradleDependencies = convertToGradleDependencies(dependencies, grailsVersion)
-
-        String dependenciesString = gradleDependencies
-                .sort({ GradleDependency dep1, GradleDependency dep2 -> dep1 <=> dep2 })
-                .collect({ GradleDependency dep -> dep.toString(4) })
-                .unique()
-                .join(ln)
-
-        List<String> buildRepositories = profile.buildRepositories
-        for (Feature f in features) {
-            buildRepositories.addAll(f.getBuildRepositories())
-        }
-
-        List<String> buildRepositoryUrls = buildRepositories.sort().reverse()
-
-        if (GrailsVersion.version(grailsVersion).snapshot) {
-            buildRepositoryUrls.add(0, """maven {
-        name = 'Maven Central Portal Snapshots'
-        url = 'https://central.sonatype.com/repository/maven-snapshots/'
-
-        mavenContent {
-            snapshotsOnly()
-        }
-    }""")
-        }
-        if (isSnapshotVersion) {
-            buildRepositoryUrls.add(0, 'mavenLocal()')
-        }
-        boolean useGradleBuildSrc = GrailsVersion.version(grailsVersion).majorVersion >= 2023
-        String buildRepositoriesString = useGradleBuildSrc ?
-                buildRepositoryUrls.collect(repositoryUrl.curry(4)).unique().join(ln) :
-                buildRepositoryUrls.collect(repositoryUrl.curry(8)).unique().join(ln)
-
-        String buildDependenciesString = buildDependencies.collect { Dependency dep ->
-            def artifact = dep.artifact
-            def version = artifact.version.replace('BOM', '')
-            String artifactStr = version ? "${artifact.groupId}:${artifact.artifactId}:${version}" : "${artifact.groupId}:${artifact.artifactId}"
-            useGradleBuildSrc ?
-                    "    implementation \"${artifactStr}\"" :
-                    "        classpath \"${artifactStr}\""
-        }.unique().join(ln)
-
-        List<GString> buildPlugins = profile.buildPlugins.collect { String name ->
-            useGradleBuildSrc ?
-                    "    id \"$name\"" :
-                    "apply plugin: \"$name\""
-        }
-
-        for (Feature f in features) {
-            buildPlugins.addAll f.buildPlugins.collect { String name ->
-                useGradleBuildSrc ?
-                        "    id \"$name\"" :
-                        "apply plugin: \"$name\""
-            }
-        }
-
-        String buildPluginsString = buildPlugins.unique().join(ln)
-
+    protected void replaceBuildTokens(GrailsConsoleAntBuilder ant, Map<String, String> variables, File targetDirectory) {
+        // Replace Gradle build tokens first, then replace the others
         ant.replace(dir: targetDirectory) {
             replacefilter {
-                replacetoken('@buildPlugins@')
-                replacevalue(buildPluginsString)
+                replacetoken('@buildRepositories@')
+                replacevalue(variables['buildRepositories'])
             }
             replacefilter {
-                replacetoken('@dependencies@')
-                replacevalue(dependenciesString)
+                replacetoken('@buildPlugins@')
+                replacevalue(variables['buildPlugins'])
             }
             replacefilter {
                 replacetoken('@buildDependencies@')
-                replacevalue(buildDependenciesString)
-            }
-            replacefilter {
-                replacetoken('@buildRepositories@')
-                replacevalue(buildRepositoriesString)
+                replacevalue(variables['buildDependencies'])
             }
             replacefilter {
                 replacetoken('@repositories@')
-                replacevalue(repositories)
+                replacevalue(variables['repositories'])
+            }
+            replacefilter {
+                replacetoken('@dependencies@')
+                replacevalue(variables['dependencies'])
             }
             variables.each { String k, String v ->
                 replacefilter {
@@ -1421,11 +1320,14 @@ group """
         }
     }
 
-    private Map<String, String> initializeVariables(String appName, String groupName, String packageName, String profileName,
-                                                    List<Feature> features, String template, String grailsVersion) {
-        Map<String, String> variables = new HashMap<>()
+    private Map<String, String> initializeVariables(String appName, String groupName, String packageName, String profileName, Profile profile,
+                                                    List<Feature> features, Map<String, String> args, String template, String grailsVersion) {
+        Map<String, String> buildVariables = getGradleBuildVariables(profileName, profile, features, args, grailsVersion)
         Map<String, String> codegenVariables = getCodegenVariables(appName, groupName, packageName, profileName, features, template, grailsVersion)
         Map<String, String> dependencyVersions = getDependencyVersions(grailsVersion)
+
+        Map<String, String> variables = new HashMap<>()
+        variables.putAll(buildVariables)
         variables.putAll(codegenVariables)
         variables.putAll(dependencyVersions)
         variables
@@ -1450,6 +1352,120 @@ group """
         projectContext.put('grailsVersion', grailsVersion)
         projectContext.putAll(codegenVariables)
         projectContext
+    }
+
+    private Map<String, String> getGradleBuildVariables(String profileName, Profile profile,
+                                                        List<Feature> features, Map<String, String> args, String grailsVersion) {
+        boolean isSnapshotVersion = GrailsVersion.current().snapshot
+        String ln = System.getProperty('line.separator')
+
+        Closure repositoryUrl = { int spaces, String repo ->
+            repo.startsWith('http') ? "${' ' * spaces}maven { url \"${repo}\" }" : "${' ' * spaces}${repo}"
+        }
+        List<String> repositoryUrls = profile.repositories.sort().reverse()
+        if (GrailsVersion.version(grailsVersion).snapshot) {
+            repositoryUrls.add(0, """maven {
+        name = 'Maven Central Portal Snapshots'
+        url = 'https://central.sonatype.com/repository/maven-snapshots/'
+
+        mavenContent {
+            snapshotsOnly()
+        }
+    }""")
+        }
+        if (isSnapshotVersion) {
+            repositoryUrls.add(0, 'mavenLocal()')
+        }
+        String repositories = repositoryUrls.collect(repositoryUrl.curry(4)).unique().join(ln)
+
+        List<Dependency> profileDependencies = profile.dependencies
+        List<Dependency> dependencies = profileDependencies.findAll { Dependency dep ->
+            dep.scope != 'build'
+        }
+        List<Dependency> buildDependencies = profileDependencies.findAll { Dependency dep ->
+            dep.scope == 'build'
+        }
+
+        for (Feature f in features) {
+            dependencies.addAll f.dependencies.findAll { Dependency dep -> dep.scope != 'build' }
+            buildDependencies.addAll f.dependencies.findAll { Dependency dep -> dep.scope == 'build' }
+        }
+
+        List<String> featureNames = features*.name
+        if (featureNames?.contains('hibernate')) {
+            dependencies.add(new Dependency(Databases.getDriverArtifact(args['database']), 'runtime'))
+        }
+
+        dependencies.add(new Dependency(this.profileRepository.getProfileArtifact(profileName), 'profile'))
+
+        dependencies = dependencies.unique()
+
+        List<GradleDependency> gradleDependencies = convertToGradleDependencies(dependencies, grailsVersion)
+
+        String dependenciesString = gradleDependencies
+                .sort({ GradleDependency dep1, GradleDependency dep2 -> dep1 <=> dep2 })
+                .collect({ GradleDependency dep -> dep.toString(4) })
+                .unique()
+                .join(ln)
+
+        List<String> buildRepositories = profile.buildRepositories
+        for (Feature f in features) {
+            buildRepositories.addAll(f.getBuildRepositories())
+        }
+
+        List<String> buildRepositoryUrls = buildRepositories.sort().reverse()
+
+        if (GrailsVersion.version(grailsVersion).snapshot) {
+            buildRepositoryUrls.add(0, """maven {
+        name = 'Maven Central Portal Snapshots'
+        url = 'https://central.sonatype.com/repository/maven-snapshots/'
+
+        mavenContent {
+            snapshotsOnly()
+        }
+    }""")
+        }
+        if (isSnapshotVersion) {
+            buildRepositoryUrls.add(0, 'mavenLocal()')
+        }
+        boolean useGradleBuildSrc = GrailsVersion.version(grailsVersion).majorVersion >= 2023
+        String buildRepositoriesString = useGradleBuildSrc ?
+                buildRepositoryUrls.collect(repositoryUrl.curry(4)).unique().join(ln) :
+                buildRepositoryUrls.collect(repositoryUrl.curry(8)).unique().join(ln)
+
+        String buildDependenciesString = buildDependencies.collect { Dependency dep ->
+            def artifact = dep.artifact
+            def version = artifact.version.replace('BOM', '')
+            String artifactStr = version ? "${artifact.groupId}:${artifact.artifactId}:${version}" : "${artifact.groupId}:${artifact.artifactId}"
+            useGradleBuildSrc ?
+                    "    implementation \"${artifactStr}\"" :
+                    "        classpath \"${artifactStr}\""
+        }.unique().join(ln)
+
+        List<GString> buildPlugins = profile.buildPlugins.collect { String name ->
+            useGradleBuildSrc ?
+                    "    id \"$name\"" :
+                    "apply plugin: \"$name\""
+        }
+
+        for (Feature f in features) {
+            buildPlugins.addAll f.buildPlugins.collect { String name ->
+                useGradleBuildSrc ?
+                        "    id \"$name\"" :
+                        "apply plugin: \"$name\""
+            }
+        }
+
+        String buildPluginsString = buildPlugins.unique().join(ln)
+
+        Map<String, String> buildVariables = new HashMap<>()
+        buildVariables.put('buildRepositories', buildRepositoriesString)
+        buildVariables.put('buildDependencies', buildDependenciesString)
+        buildVariables.put('buildPlugins', buildPluginsString)
+        buildVariables.put('repositories', repositories)
+        buildVariables.put('dependencies', dependenciesString)
+
+        buildVariables
     }
 
     private Map<String, String> getCodegenVariables(String appName, String groupName, String packageName, String profileName,
