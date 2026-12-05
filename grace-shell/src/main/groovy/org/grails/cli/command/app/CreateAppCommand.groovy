@@ -419,7 +419,7 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
 
         File projectTempDir = Files.createTempDirectory(UNZIP_PROJECT_TEMP_DIR).toFile()
 
-        generateProjectSkeleton(ant, console, appName, groupName, defaultPackageName, profileInstance, features, cmd.template, grailsVersion,
+        generateProjectSkeleton(ant, console, appName, groupName, defaultPackageName, profileName, profileInstance, features, cmd.template, grailsVersion,
                 variables, args, projectTargetDirectory, projectTempDir, cmd.verbose, cmd.quiet)
 
         if (cmd.template) {
@@ -427,7 +427,7 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
                 applyApplicationTemplate(ant, console, cmd.appName, cmd.template, projectTargetDirectory, cmd.verbose, cmd.quiet)
             }
             else if (cmd.template.endsWith('.zip') || cmd.template.endsWith('.git') || new File(cmd.template).isDirectory()) {
-                copyApplicationTemplate(ant, console, appName, groupName, defaultPackageName, profileInstance,
+                copyApplicationTemplate(ant, console, appName, groupName, defaultPackageName, profileName, profileInstance,
                         features, cmd.template, grailsVersion, variables, args, projectTargetDirectory, projectTempDir, cmd.verbose, cmd.quiet)
             }
         }
@@ -539,7 +539,7 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
         }
     }
 
-    protected void generateProjectSkeleton(GrailsConsoleAntBuilder ant, GrailsConsole console, String appName, String groupName, String packageName,
+    protected void generateProjectSkeleton(GrailsConsoleAntBuilder ant, GrailsConsole console, String appName, String groupName, String packageName, String profileName,
                                            Profile profileInstance, List<Feature> features, String templateUrl, String grailsVersion,
                                            Map<String, String> variables, Map<String, String> args,
                                            File projectTargetDirectory, File projectTempDir, boolean verbose, boolean quiet = false) {
@@ -627,7 +627,7 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
             }
         }
 
-        replaceBuildTokens(ant, profileInstance.name, profileInstance, features, variables, args, grailsVersion, projectTargetDirectory)
+        replaceBuildTokens(ant, profileName, profileInstance, features, variables, args, grailsVersion, projectTargetDirectory)
 
         if (postGenProjectScript.exists()) {
             applyProfileHooks(ant, console, appName, postGenProjectScript, projectTargetDirectory, verbose, quiet)
@@ -767,7 +767,7 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
 
     @CompileDynamic
     protected void copyApplicationTemplate(GrailsConsoleAntBuilder ant, GrailsConsole console,
-                                           String appName, String groupName, String packageName, Profile profile,
+                                           String appName, String groupName, String packageName, String profileName, Profile profile,
                                            List<Feature> features, String templateUrl, String grailsVersion,
                                            Map<String, String> variables, Map<String, String> args, File targetDirectory, File projectTempDir,
                                            boolean verbose, boolean quiet = false) {
@@ -949,7 +949,7 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
 
             ant.chmod(dir: targetDirectory, includes: executablePatterns.join(' '), perm: 'u+x')
 
-            replaceBuildTokens(ant, profile.name, profile, features, variables, args, grailsVersion, targetDirectory)
+            replaceBuildTokens(ant, profileName, profile, features, variables, args, grailsVersion, targetDirectory)
 
             if (!verbose && !quiet) {
                 ant.setLoggerLevel(Project.MSG_INFO)
