@@ -86,8 +86,17 @@ abstract class AbstractJarProfileRepository implements ProfileRepository {
             if (size > 2) {
                 coords = profileName
             }
+            else if (size == 2) {
+                String shortName = profileName.substring(0, profileName.indexOf(':'))
+                if (profilesByName.containsKey(shortName)) {
+                    coords = getDefaultGroupId() + ':' + profileName
+                }
+                else {
+                    coords = profileName
+                }
+            }
             else {
-                coords = getDefaultGroupId() + ':' + profileName
+                coords = profileName
             }
             return new DefaultArtifact(coords)
         }
