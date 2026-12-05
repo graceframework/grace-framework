@@ -64,6 +64,9 @@ dependencies {
     api libs.jline
     api libs.slf4j.api
     api libs.slf4j.jcl
+    dependenciesBom libs.spring.boot.dependencies, {
+        artifact { type = 'pom' }
+    }
     dependenciesBom project(path: ":grace-bom", configuration: 'effectiveBom')
     implementation(libs.maven.resolver.impl)
     implementation(libs.maven.resolver.provider)

@@ -40,8 +40,10 @@ import org.apache.tools.ant.types.resources.URLResource
 import org.eclipse.aether.artifact.Artifact
 import org.eclipse.aether.artifact.DefaultArtifact
 import org.eclipse.aether.graph.Dependency
+import org.springframework.boot.jdbc.DatabaseDriver
 import org.springframework.core.io.FileSystemResource
 import org.springframework.core.io.Resource
+import org.springframework.util.StringUtils
 import org.yaml.snakeyaml.LoaderOptions
 import org.yaml.snakeyaml.Yaml
 import org.yaml.snakeyaml.constructor.SafeConstructor
@@ -58,6 +60,8 @@ import org.grails.cli.GrailsCli
 import org.grails.cli.command.ArgumentCompletingCommand
 import org.grails.cli.command.CommandDescription
 import org.grails.cli.command.ExecutionContext
+import org.grails.cli.compiler.dependencies.MavenModelDependencyManagement
+import org.grails.cli.compiler.dependencies.SpringBootDependenciesDependencyManagement
 import org.grails.cli.core.io.GradleDependency
 import org.grails.cli.profile.Feature
 import org.grails.cli.profile.Profile
@@ -1393,7 +1397,10 @@ group """
 
         List<String> featureNames = features*.name
         if (featureNames?.contains('hibernate')) {
-            dependencies.add(new Dependency(Databases.getDriverArtifact(args['database']), 'runtime'))
+            Artifact artifact = Databases.getDriverArtifact(args['database'])
+            if (artifact) {
+                dependencies.add(new Dependency(artifact, 'runtime'))
+            }
         }
 
         dependencies.add(new Dependency(this.profileRepository.getProfileArtifact(profileName), 'profile'))
@@ -1671,23 +1678,36 @@ group """
 
     static class Databases {
 
+        static Map<String, String> DATABASE_ARTIFACTS = [
+                db2: 'jcc',
+                firebird: 'jaybird',
+                mariadb: 'mariadb-java-client',
+                mysql: 'mysql-connector-j',
+                oracle: 'ojdbc17',
+                sqlite: 'sqlite-jdbc',
+                sqlserver: 'mssql-jdbc'
+        ]
+
+        static String getArtifactId(String id) {
+            DATABASE_ARTIFACTS.containsKey(id) ? DATABASE_ARTIFACTS.get(id) : id
+        }
+
         static Artifact getDriverArtifact(String databaseType) {
-            if (databaseType == 'mariadb') {
-                return new DefaultArtifact('org.mariadb.jdbc', 'mariadb-java-client', null, null)
+            MavenModelDependencyManagement dependencyManagement = new SpringBootDependenciesDependencyManagement()
+            if (StringUtils.hasLength(databaseType)) {
+                for (DatabaseDriver candidate : DatabaseDriver.values()) {
+                    if (candidate.id == databaseType) {
+                        String artifactId = getArtifactId(databaseType)
+                        def dependency = dependencyManagement.find(artifactId)
+                        if (dependency != null) {
+                            return new DefaultArtifact(dependency.groupId, dependency.artifactId, null, null)
+                        }
+                    }
+                }
             }
-            else if (databaseType == 'mysql') {
-                return new DefaultArtifact('com.mysql', 'mysql-connector-j', null, null)
-            }
-            else if (databaseType == 'postgresql') {
-                return new DefaultArtifact('org.postgresql', 'postgresql', null, null)
-            }
-            else if (databaseType == 'sqlserver') {
-                return new DefaultArtifact('com.microsoft.sqlserver', 'mssql-jdbc', null, null)
-            }
-            else {
-                return new DefaultArtifact('com.h2database', 'h2', null, null)
-            }
+            return null
         }
 
     }
+
 }
