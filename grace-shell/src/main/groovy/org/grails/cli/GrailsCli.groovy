@@ -646,7 +646,7 @@ class GrailsCli {
             BuildSettings.TARGET_DIR?.mkdirs()
             // In a webapp or plugin project
             Map<String, List<URL>> dependencyMap = buildClasspathDependencies()
-            List<URL> urls = dependencyMap.get('dependencies') + (dependencyMap.get('profiles') ?: [])
+            List<URL> urls = (dependencyMap.get('dependencies') ?: []) + (dependencyMap.get('profiles') ?: [])
             List<URL> profiles = dependencyMap.get('profiles')
             List<URL> classesDir = [BuildSettings.CLASSES_DIR.toURI().toURL()]
             URLClassLoader classLoader = new URLClassLoader((urls + classesDir) as URL[], Thread.currentThread().contextClassLoader)
