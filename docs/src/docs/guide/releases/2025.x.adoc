@@ -1,3 +1,86 @@
+=== 2025.0.0-M4
+
+This release is based on Spring Boot 4.0.10 and Spring Framework to 7.0.11.
+
+* Upgrade to Maven 3.10.2, Maven Resolver 2.0.26, 
+* Upgrade to Gradle 9.8.2, JLine 3.30.17
+* Upgrade to Tomcat 11.0.29
+
+For a complete list of changes made in this release see https://github.com/orgs/graceframework/projects/22[v2025.0.0 on GitHub].
+
+
+⭐️ New Features
+
+* Using Spring Boot's `DatabaseDriver` to provide dependency for the database driver link:{github}/issues/1897[#1897]
+* Support using Gradle build variables as Ant project properties link:{github}/issues/1895[#1895]
+* Add a new `group` property for Profile link:{github}/issues/1891[#1891]
+* Improve support for integration with Spring Boot DevTools link:{github}/issues/1870[#1870]
+* Add support for Spring Boot 4.2 link:{github}/issues/1862[#1862]
+* Add support for checking profile compatibility against used Grace version link:{github}/issues/1854[#1854]
+* Support `hooks` as resource directory of the Profile See gh-1848 link:{github}/issues/1852[#1852]
+* Change the directory structure of Profile link:{github}/issues/1851[#1851]
+* Sort the generated `profile.yml` by keys link:{github}/issues/1850[#1850]
+* Support skipping default features by using `--no` option link:{github}/issues/1849[#1849]
+* Add support Hooks for Profile link:{github}/issues/1848[#1848]
+* Migrate grace-console to Groovy 5.0 link:{github}/issues/1835[#1835]
+
+🛠 Improvements
+
+* Add release notes for 2025.0.0-M4
+* Update README and introduction for Grace Roadmap and Versions 
+* Copy views and templates(exclude gsp/gson/gml) from app/views to resources/views link:{github}/issues/1899[#1899]
+* Avoid NPE when resolving Gradle dependencies failed link:{github}/issues/1893[#1893]
+* Polish 'Enhance AbstractJarProfileRepository.getProfileArtifact()' See gh-1890
+* Enhance AbstractJarProfileRepository.getProfileArtifact(): check if the profile is built-in link:{github}/issues/1890[#1890]
+* Allow to using the built-in profiles without group name link:{github}/issues/1868[#1868]
+* Restore MimeTypesGrailsPlugin as a Plugin link:{github}/issues/1866[#1866]
+* Polish 'Allow to add sourceDir and resourceDir which not under the app directory' See gh-1863
+* Allow to add `sourceDir` and `resourceDir` which not under the `app` directory link:{github}/issues/1864[#1864]
+* Remove milestone repository for using specific milestone versions of Spring Boot link:{github}/issues/1861[#1861]
+* Improve the way of parsing the Profile version from resource link:{github}/issues/1853[#1853]
+* When creating a project, only use a temporary project directory to save the downloaded Profiles and Application template link:{github}/issues/1847[#1847]
+* Replace build tokens should be after generating project from skeleton or copying templates when applying application template link:{github}/issues/1845[#1845]
+* Move jansi after jakarta in alphabetical order in Gradle libs.versions.toml link:{github}/issues/1829[#1829]
+* Rename `glassfish.web.jsp.jstl` to `glassfish.jstl` in Gradle libs.versions.toml link:{github}/issues/1827[#1827]
+
+🐞 Bug Fixes
+
+* The profile dependency has wrong group name when using a custom Profile link:{github}/issues/1888[#1888]
+* GrailsMessageSourceConfiguration defined `MessageSourceProperties` bean but duplicated with Spring Boot's link:{github}/issues/1860[#1860]
+* Minimal app by using `--minimal` doesn't delete the `app/taglibs` link:{github}/issues/1858[#1858]
+* TaglibsGrailsPlugin `watchedResources` should be `app/taglibs` link:{github}/issues/1856[#1856]
+* Should only use the short name of the specific Profile link:{github}/issues/1843[#1843]
+* Failed to create app using a different version of Web profile link:{github}/issues/1841[#1841]
+* Failed to resolve snapshot version of profiles link:{github}/issues/1839[#1839]
+* Fix Error occurred running Grace CLI: No signature of method: CreateProfileCommand.resolveArtifactString() link:{github}/issues/1824[#1824]
+
+🚀 Dependency Upgrades
+
+* Upgrade to AspectJ 1.9.27 link:{github}/issues/1825[#1825]
+* Upgrade to Grace Asset Pipeline Plugin 8.0.0-M4 link:{github}/issues/1908[#1908]
+* Upgrade to Grace Gradle Plugin 2025.0.0-M3 link:{github}/issues/1837[#1837]
+* Upgrade to Grace Profile: Base 2025.0.0-M1 link:{github}/issues/1880[#1880]
+* Upgrade to Grace Profile: Plugin 2025.0.0-M1 link:{github}/issues/1881[#1881]
+* Upgrade to Grace Profile: Profile 2025.0.0-M1 link:{github}/issues/1882[#1882]
+* Upgrade to Grace Profile: Rest API 2025.0.0-M1 link:{github}/issues/1883[#1883]
+* Upgrade to Grace Profile: Starter 2025.0.0-M1 link:{github}/issues/1884[#1884]
+* Upgrade to Grace Profile: Web 2025.0.0-M1 link:{github}/issues/1885[#1885]
+* Upgrade to Grace Profile: Web Plugin 2025.0.0-M1 link:{github}/issues/1886[#1886]
+* Upgrade to Grace Views 8.0.0-M4 link:{github}/issues/1909[#1909]
+* Upgrade to Gradle 9.9.2 link:{github}/issues/1832[#1832]
+* Upgrade to Gradle Tooling API 9.9.2 link:{github}/issues/1833[#1833]
+* Upgrade to Jackson Databind 2.21.8 link:{github}/issues/1817[#1817]
+* Upgrade to JLine 3.30.17 link:{github}/issues/1819[#1819]
+* Upgrade to Maven 3.10.2 link:{github}/issues/1820[#1820]
+* Upgrade to Maven Resolver 2.0.26 link:{github}/issues/1834[#1834]
+* Upgrade to Spring Boot 4.0.10 link:{github}/issues/1821[#1821]
+* Upgrade to Spring Framework 7.0.11 link:{github}/issues/1822[#1822]
+* Upgrade to Tomcat 11.0.29 link:{github}/issues/1818[#1818]
+
+⚙️ Tasks
+
+* Release v2025.0.0-M4
+
 === 2025.0.0-M3
 
 This release is based on Spring Boot 4.0.9 and Spring Framework to 7.0.10.
