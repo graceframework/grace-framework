@@ -201,6 +201,234 @@ function addJsClass() {
 
 
 <div class="sect2">
+<h3 id="_2025_0_0_m4">2025.0.0-M4</h3>
+<div class="paragraph">
+<p>This release is based on Spring Boot 4.0.10 and Spring Framework to 7.0.11.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Upgrade to Maven 3.10.2, Maven Resolver 2.0.26,</p>
+</li>
+<li>
+<p>Upgrade to Gradle 9.8.2, JLine 3.30.17</p>
+</li>
+<li>
+<p>Upgrade to Tomcat 11.0.29</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>For a complete list of changes made in this release see <a href="https://github.com/orgs/graceframework/projects/22">v2025.0.0 on GitHub</a>.</p>
+</div>
+<div class="paragraph">
+<p>⭐️ New Features</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Using Spring Boot&#8217;s <code>DatabaseDriver</code> to provide dependency for the database driver <a href="https://github.com/graceframework/grace-framework/issues/1897">#1897</a></p>
+</li>
+<li>
+<p>Support using Gradle build variables as Ant project properties <a href="https://github.com/graceframework/grace-framework/issues/1895">#1895</a></p>
+</li>
+<li>
+<p>Add a new <code>group</code> property for Profile <a href="https://github.com/graceframework/grace-framework/issues/1891">#1891</a></p>
+</li>
+<li>
+<p>Improve support for integration with Spring Boot DevTools <a href="https://github.com/graceframework/grace-framework/issues/1870">#1870</a></p>
+</li>
+<li>
+<p>Add support for Spring Boot 4.2 <a href="https://github.com/graceframework/grace-framework/issues/1862">#1862</a></p>
+</li>
+<li>
+<p>Add support for checking profile compatibility against used Grace version <a href="https://github.com/graceframework/grace-framework/issues/1854">#1854</a></p>
+</li>
+<li>
+<p>Support <code>hooks</code> as resource directory of the Profile See gh-1848 <a href="https://github.com/graceframework/grace-framework/issues/1852">#1852</a></p>
+</li>
+<li>
+<p>Change the directory structure of Profile <a href="https://github.com/graceframework/grace-framework/issues/1851">#1851</a></p>
+</li>
+<li>
+<p>Sort the generated <code>profile.yml</code> by keys <a href="https://github.com/graceframework/grace-framework/issues/1850">#1850</a></p>
+</li>
+<li>
+<p>Support skipping default features by using <code>--no</code> option <a href="https://github.com/graceframework/grace-framework/issues/1849">#1849</a></p>
+</li>
+<li>
+<p>Add support Hooks for Profile <a href="https://github.com/graceframework/grace-framework/issues/1848">#1848</a></p>
+</li>
+<li>
+<p>Migrate grace-console to Groovy 5.0 <a href="https://github.com/graceframework/grace-framework/issues/1835">#1835</a></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>🛠 Improvements</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Add release notes for 2025.0.0-M4</p>
+</li>
+<li>
+<p>Update README and introduction for Grace Roadmap and Versions</p>
+</li>
+<li>
+<p>Copy views and templates(exclude gsp/gson/gml) from app/views to resources/views <a href="https://github.com/graceframework/grace-framework/issues/1899">#1899</a></p>
+</li>
+<li>
+<p>Avoid NPE when resolving Gradle dependencies failed <a href="https://github.com/graceframework/grace-framework/issues/1893">#1893</a></p>
+</li>
+<li>
+<p>Polish 'Enhance AbstractJarProfileRepository.getProfileArtifact()' See gh-1890</p>
+</li>
+<li>
+<p>Enhance AbstractJarProfileRepository.getProfileArtifact(): check if the profile is built-in <a href="https://github.com/graceframework/grace-framework/issues/1890">#1890</a></p>
+</li>
+<li>
+<p>Allow to using the built-in profiles without group name <a href="https://github.com/graceframework/grace-framework/issues/1868">#1868</a></p>
+</li>
+<li>
+<p>Restore MimeTypesGrailsPlugin as a Plugin <a href="https://github.com/graceframework/grace-framework/issues/1866">#1866</a></p>
+</li>
+<li>
+<p>Polish 'Allow to add sourceDir and resourceDir which not under the app directory' See gh-1863</p>
+</li>
+<li>
+<p>Allow to add <code>sourceDir</code> and <code>resourceDir</code> which not under the <code>app</code> directory <a href="https://github.com/graceframework/grace-framework/issues/1864">#1864</a></p>
+</li>
+<li>
+<p>Remove milestone repository for using specific milestone versions of Spring Boot <a href="https://github.com/graceframework/grace-framework/issues/1861">#1861</a></p>
+</li>
+<li>
+<p>Improve the way of parsing the Profile version from resource <a href="https://github.com/graceframework/grace-framework/issues/1853">#1853</a></p>
+</li>
+<li>
+<p>When creating a project, only use a temporary project directory to save the downloaded Profiles and Application template <a href="https://github.com/graceframework/grace-framework/issues/1847">#1847</a></p>
+</li>
+<li>
+<p>Replace build tokens should be after generating project from skeleton or copying templates when applying application template <a href="https://github.com/graceframework/grace-framework/issues/1845">#1845</a></p>
+</li>
+<li>
+<p>Move jansi after jakarta in alphabetical order in Gradle libs.versions.toml <a href="https://github.com/graceframework/grace-framework/issues/1829">#1829</a></p>
+</li>
+<li>
+<p>Rename <code>glassfish.web.jsp.jstl</code> to <code>glassfish.jstl</code> in Gradle libs.versions.toml <a href="https://github.com/graceframework/grace-framework/issues/1827">#1827</a></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>🐞 Bug Fixes</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The profile dependency has wrong group name when using a custom Profile <a href="https://github.com/graceframework/grace-framework/issues/1888">#1888</a></p>
+</li>
+<li>
+<p>GrailsMessageSourceConfiguration defined <code>MessageSourceProperties</code> bean but duplicated with Spring Boot&#8217;s <a href="https://github.com/graceframework/grace-framework/issues/1860">#1860</a></p>
+</li>
+<li>
+<p>Minimal app by using <code>--minimal</code> doesn&#8217;t delete the <code>app/taglibs</code> <a href="https://github.com/graceframework/grace-framework/issues/1858">#1858</a></p>
+</li>
+<li>
+<p>TaglibsGrailsPlugin <code>watchedResources</code> should be <code>app/taglibs</code> <a href="https://github.com/graceframework/grace-framework/issues/1856">#1856</a></p>
+</li>
+<li>
+<p>Should only use the short name of the specific Profile <a href="https://github.com/graceframework/grace-framework/issues/1843">#1843</a></p>
+</li>
+<li>
+<p>Failed to create app using a different version of Web profile <a href="https://github.com/graceframework/grace-framework/issues/1841">#1841</a></p>
+</li>
+<li>
+<p>Failed to resolve snapshot version of profiles <a href="https://github.com/graceframework/grace-framework/issues/1839">#1839</a></p>
+</li>
+<li>
+<p>Fix Error occurred running Grace CLI: No signature of method: CreateProfileCommand.resolveArtifactString() <a href="https://github.com/graceframework/grace-framework/issues/1824">#1824</a></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>🚀 Dependency Upgrades</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Upgrade to AspectJ 1.9.27 <a href="https://github.com/graceframework/grace-framework/issues/1825">#1825</a></p>
+</li>
+<li>
+<p>Upgrade to Grace Asset Pipeline Plugin 8.0.0-M4 <a href="https://github.com/graceframework/grace-framework/issues/1908">#1908</a></p>
+</li>
+<li>
+<p>Upgrade to Grace Gradle Plugin 2025.0.0-M3 <a href="https://github.com/graceframework/grace-framework/issues/1837">#1837</a></p>
+</li>
+<li>
+<p>Upgrade to Grace Profile: Base 2025.0.0-M1 <a href="https://github.com/graceframework/grace-framework/issues/1880">#1880</a></p>
+</li>
+<li>
+<p>Upgrade to Grace Profile: Plugin 2025.0.0-M1 <a href="https://github.com/graceframework/grace-framework/issues/1881">#1881</a></p>
+</li>
+<li>
+<p>Upgrade to Grace Profile: Profile 2025.0.0-M1 <a href="https://github.com/graceframework/grace-framework/issues/1882">#1882</a></p>
+</li>
+<li>
+<p>Upgrade to Grace Profile: Rest API 2025.0.0-M1 <a href="https://github.com/graceframework/grace-framework/issues/1883">#1883</a></p>
+</li>
+<li>
+<p>Upgrade to Grace Profile: Starter 2025.0.0-M1 <a href="https://github.com/graceframework/grace-framework/issues/1884">#1884</a></p>
+</li>
+<li>
+<p>Upgrade to Grace Profile: Web 2025.0.0-M1 <a href="https://github.com/graceframework/grace-framework/issues/1885">#1885</a></p>
+</li>
+<li>
+<p>Upgrade to Grace Profile: Web Plugin 2025.0.0-M1 <a href="https://github.com/graceframework/grace-framework/issues/1886">#1886</a></p>
+</li>
+<li>
+<p>Upgrade to Grace Views 8.0.0-M4 <a href="https://github.com/graceframework/grace-framework/issues/1909">#1909</a></p>
+</li>
+<li>
+<p>Upgrade to Gradle 9.9.2 <a href="https://github.com/graceframework/grace-framework/issues/1832">#1832</a></p>
+</li>
+<li>
+<p>Upgrade to Gradle Tooling API 9.9.2 <a href="https://github.com/graceframework/grace-framework/issues/1833">#1833</a></p>
+</li>
+<li>
+<p>Upgrade to Jackson Databind 2.21.8 <a href="https://github.com/graceframework/grace-framework/issues/1817">#1817</a></p>
+</li>
+<li>
+<p>Upgrade to JLine 3.30.17 <a href="https://github.com/graceframework/grace-framework/issues/1819">#1819</a></p>
+</li>
+<li>
+<p>Upgrade to Maven 3.10.2 <a href="https://github.com/graceframework/grace-framework/issues/1820">#1820</a></p>
+</li>
+<li>
+<p>Upgrade to Maven Resolver 2.0.26 <a href="https://github.com/graceframework/grace-framework/issues/1834">#1834</a></p>
+</li>
+<li>
+<p>Upgrade to Spring Boot 4.0.10 <a href="https://github.com/graceframework/grace-framework/issues/1821">#1821</a></p>
+</li>
+<li>
+<p>Upgrade to Spring Framework 7.0.11 <a href="https://github.com/graceframework/grace-framework/issues/1822">#1822</a></p>
+</li>
+<li>
+<p>Upgrade to Tomcat 11.0.29 <a href="https://github.com/graceframework/grace-framework/issues/1818">#1818</a></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>⚙️ Tasks</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Release v2025.0.0-M4</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
 <h3 id="_2025_0_0_m3">2025.0.0-M3</h3>
 <div class="paragraph">
 <p>This release is based on Spring Boot 4.0.9 and Spring Framework to 7.0.10.</p>
