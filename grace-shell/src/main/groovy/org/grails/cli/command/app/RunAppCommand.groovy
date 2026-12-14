@@ -27,6 +27,7 @@ import org.grails.cli.command.ProjectCommand
 import org.grails.cli.gradle.GradleInvoker
 import org.grails.config.CodeGenConfig
 
+import static org.grails.build.parsing.CommandLine.ENV_ARGUMENT
 import static org.grails.build.parsing.CommandLine.HELP_ARGUMENT
 import static org.grails.build.parsing.CommandLine.STACKTRACE_ARGUMENT
 import static org.grails.build.parsing.CommandLine.VERBOSE_ARGUMENT
@@ -57,6 +58,7 @@ class RunAppCommand implements ProjectCommand {
         description.flag(name: 'port', type: 'integer', description: 'Specifies the port which to start Grace on (defaults to 8080 or 8443 for HTTPS)', banner: 'PORT', required: false)
         description.flag(name: 'debug-jvm', type: 'boolean', description: 'Starts the JVM in debug mode allowing attachment of a remote debugger', required: false)
         description.flag(name: HELP_ARGUMENT, aliases: '-h', type: 'boolean', description: 'Print the options and usage', required: false)
+        description.flag(name: ENV_ARGUMENT, aliases: '-e', type: 'string', description: 'The environment to run in (e.g. test / dev / prod).', banner: 'ENV', required: false)
         description.flag(name: STACKTRACE_ARGUMENT, type: 'boolean', description: 'Show full stacktrace', required: false)
         description.flag(name: VERBOSE_ARGUMENT, type: 'boolean', description: 'Show verbose output', required: false)
     }
@@ -66,18 +68,15 @@ class RunAppCommand implements ProjectCommand {
         CodeGenConfig config = executionContext.config
         GrailsConsole console = executionContext.console
         CommandLine commandLine = executionContext.commandLine
-        if (commandLine.hasOption(CommandLine.HELP_ARGUMENT) || commandLine.hasOption('h')) {
+        if (commandLine.hasOption(HELP_ARGUMENT) || commandLine.hasOption('h')) {
             printCommandHelp(console)
             return true
         }
 
         try {
-            if (!commandLine.isEnvironmentSet()) {
-                System.setProperty('grails.env', 'dev')
-            }
-            else {
-                System.setProperty('grails.env', commandLine.environment)
-            }
+            String env = commandLine.optionValue('env') ?: commandLine.optionValue('e') ?: 'dev'
+            System.setProperty('grails.env', env)
+
             def gradle = new GradleInvoker(executionContext)
 
             List<String> arguments = []
