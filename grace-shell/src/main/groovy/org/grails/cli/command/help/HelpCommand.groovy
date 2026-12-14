@@ -153,12 +153,12 @@ class HelpCommand implements ProfileCommand, Completer, ProjectContextAware, Pro
 
         console.addStatus('Usage:')
         console.log '''
-  grace [environment] COMMAND [arguments]
+  grace COMMAND [arguments]
 
 '''
         console.addStatus('Examples:')
         console.log('  grace create-app blog')
-        console.log('  grace dev run-app')
+        console.log('  grace run-app')
         console.log ''
         console.addStatus('Available Commands (type grace help COMMAND for more info):')
         console.println('-' * 100)

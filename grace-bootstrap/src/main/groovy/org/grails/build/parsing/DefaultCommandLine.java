@@ -1,5 +1,5 @@
 /*
- * Copyright 2011-2024 the original author or authors.
+ * Copyright 2011-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -82,21 +82,15 @@ public class DefaultCommandLine implements CommandLine {
         System.setProperty(Environment.KEY, environment);
     }
 
+    @Override
     public void setCommand(String name) {
         this.commandName = name;
     }
 
+    @Override
     public String getEnvironment() {
         boolean useDefaultEnv = this.environment == null;
-        String env;
-        if (useDefaultEnv && this.commandName != null) {
-            env = lookupEnvironmentForCommand();
-        }
-        else {
-            String fallbackEnv = System.getProperty(Environment.KEY) != null ? System.getProperty(Environment.KEY) :
-                    Environment.DEVELOPMENT.getName();
-            env = this.environment != null ? this.environment : fallbackEnv;
-        }
+        String env = lookupEnvironmentForCommand();
 
         System.setProperty(Environment.KEY, env);
         System.setProperty(Environment.DEFAULT, String.valueOf(useDefaultEnv));
@@ -104,12 +98,12 @@ public class DefaultCommandLine implements CommandLine {
         return env;
     }
 
+    @Override
     public String lookupEnvironmentForCommand() {
-        String fallbackEnv = System.getProperty(Environment.KEY) != null ? System.getProperty(Environment.KEY) : Environment.DEVELOPMENT.getName();
-        String env = CommandLineParser.DEFAULT_ENVS.get(this.commandName);
-        return env == null ? fallbackEnv : env;
+        return System.getProperty(Environment.KEY) != null ? System.getProperty(Environment.KEY) : Environment.DEVELOPMENT.getName();
     }
 
+    @Override
     public boolean isEnvironmentSet() {
         return this.environment != null;
     }
@@ -121,6 +115,7 @@ public class DefaultCommandLine implements CommandLine {
         this.commandName = cmd;
     }
 
+    @Override
     public String getCommandName() {
         return this.commandName;
     }
@@ -129,22 +124,27 @@ public class DefaultCommandLine implements CommandLine {
         this.remainingArgs.add(arg);
     }
 
+    @Override
     public List<String> getRemainingArgs() {
         return this.remainingArgs;
     }
 
+    @Override
     public String[] getRemainingArgsArray() {
         return this.remainingArgs.toArray(new String[0]);
     }
 
+    @Override
     public Properties getSystemProperties() {
         return this.systemProperties;
     }
 
+    @Override
     public boolean hasOption(String name) {
         return this.declaredOptions.containsKey(name) || this.undeclaredOptions.containsKey(name);
     }
 
+    @Override
     public Object optionValue(String name) {
         if (this.declaredOptions.containsKey(name)) {
             SpecifiedOption specifiedOption = this.declaredOptions.get(name);
@@ -168,6 +168,7 @@ public class DefaultCommandLine implements CommandLine {
         return null;
     }
 
+    @Override
     public String getRemainingArgsString() {
         return remainingArgsToString(" ", false);
     }
@@ -177,6 +178,7 @@ public class DefaultCommandLine implements CommandLine {
         return remainingArgsToString(" ", true);
     }
 
+    @Override
     public String getRemainingArgsLineSeparated() {
         return remainingArgsToString("\n", false);
     }
@@ -202,6 +204,7 @@ public class DefaultCommandLine implements CommandLine {
         return sb.toString();
     }
 
+    @Override
     public Map<String, Object> getDeclaredOptions() {
         Map<String, Object> declaredOptions = new LinkedHashMap<>();
 
@@ -211,6 +214,7 @@ public class DefaultCommandLine implements CommandLine {
         return declaredOptions;
     }
 
+    @Override
     public Map<String, Object> getUndeclaredOptions() {
         return this.undeclaredOptions;
     }

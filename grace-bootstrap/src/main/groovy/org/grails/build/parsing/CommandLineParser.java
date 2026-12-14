@@ -1,5 +1,5 @@
 /*
- * Copyright 2011-2024 the original author or authors.
+ * Copyright 2011-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,8 +20,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.StringTokenizer;
 
-import grails.util.Environment;
-
 /**
  * Command line parser that parses arguments to the command line. Written as a
  * replacement for Commons CLI because it doesn't support unknown arguments and
@@ -29,25 +27,14 @@ import grails.util.Environment;
  * It also doesn't support command options with hyphens. This class gets around those problems.
  *
  * @author Graeme Rocher
+ * @author Michael Yan
  * @since 2.0
  */
 public class CommandLineParser {
 
-    static final Map<String, String> ENV_ARGS = new HashMap<>();
-
-    static final Map<String, String> DEFAULT_ENVS = new HashMap<>();
-
     private static CommandLine CURRENT = null;
 
     private static final String DEFAULT_PADDING = "        ";
-
-    static {
-        ENV_ARGS.put("dev", Environment.DEVELOPMENT.getName());
-        ENV_ARGS.put("prod", Environment.PRODUCTION.getName());
-        ENV_ARGS.put("test", Environment.TEST.getName());
-        DEFAULT_ENVS.put("war", Environment.PRODUCTION.getName());
-        DEFAULT_ENVS.put("test-app", Environment.TEST.getName());
-    }
 
     private final Map<String, Option> declaredOptions = new HashMap<>();
 
@@ -211,17 +198,13 @@ public class CommandLineParser {
                         lastWasOption = null;
                         continue;
                     }
-                    if (firstArgumentIsCommand && ENV_ARGS.containsKey(trimmed)) {
-                        cl.setEnvironment(ENV_ARGS.get(trimmed));
+
+                    if (firstArgumentIsCommand) {
+                        cl.setCommandName(trimmed);
+                        firstArgumentIsCommand = false;
                     }
                     else {
-                        if (firstArgumentIsCommand) {
-                            cl.setCommandName(trimmed);
-                            firstArgumentIsCommand = false;
-                        }
-                        else {
-                            cl.addRemainingArg(trimmed);
-                        }
+                        cl.addRemainingArg(trimmed);
                     }
                 }
             }

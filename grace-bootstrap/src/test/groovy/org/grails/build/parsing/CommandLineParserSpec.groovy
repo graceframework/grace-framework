@@ -1,8 +1,6 @@
 package org.grails.build.parsing
 
 import grails.util.Environment
-import org.grails.build.parsing.CommandLineParser
-import org.grails.build.parsing.ParseException
 import spock.lang.Ignore
 import spock.lang.Shared
 import spock.lang.Specification
@@ -68,24 +66,24 @@ class CommandLineParserSpec extends Specification {
     void "Test parse command with environment"() {
        when:
             def parser = new CommandLineParser()
-            def cl = parser.parse("prod", "run-app")
+            def cl = parser.parse("run-app", "-Dgrails.env=production")
 
         then:
             cl.commandName == 'run-app'
             cl.environment == 'production'
-            cl.systemProperties.size() == 0
+            cl.systemProperties.size() == 1
             cl.remainingArgs.size() == 0
     }
 
     void "Test parse command with environment and sys props"() {
        when:
             def parser = new CommandLineParser()
-            def cl = parser.parse("prod", "run-app", "-DmyProp=value")
+            def cl = parser.parse("run-app", "-Dgrails.env=production", "-DmyProp=value")
 
         then:
             cl.commandName == 'run-app'
             cl.environment == 'production'
-            cl.systemProperties.size() == 1
+            cl.systemProperties.size() == 2
             cl.systemProperties['myProp'] == 'value'
             cl.remainingArgs.size() == 0
     }
@@ -93,12 +91,12 @@ class CommandLineParserSpec extends Specification {
     void "Test parse command with environment and sys props and arguments"() {
        when:
             def parser = new CommandLineParser()
-            def cl = parser.parse("prod", "run-app", "-DmyProp=value", "foo", "bar")
+            def cl = parser.parse("run-app", "-Dgrails.env=production", "-DmyProp=value", "foo", "bar")
 
         then:
             cl.commandName == 'run-app'
             cl.environment == 'production'
-            cl.systemProperties.size() == 1
+            cl.systemProperties.size() == 2
             cl.systemProperties['myProp'] == 'value'
             cl.remainingArgs.size() == 2
             cl.remainingArgs == ['foo', 'bar']
@@ -108,7 +106,7 @@ class CommandLineParserSpec extends Specification {
     void "Test that options with spaces throw an exception"() {
         when:
                def parser = new CommandLineParser()
-               def cl = parser.parse("prod", "run-app", "-DmyProp=value", "foo", "bar", "--dev mode")
+               def cl = parser.parse("run-app", "-Dgrails.env=production", "-DmyProp=value", "foo", "bar", "--dev mode")
 
         then:
             thrown ParseException
@@ -117,12 +115,12 @@ class CommandLineParserSpec extends Specification {
     void "Test parse command with environment, sys props, arguments and undeclared options"() {
         when:
             def parser = new CommandLineParser()
-            def cl = parser.parse("prod", "run-app", "-DmyProp=value", "foo", "bar", "--dev-mode")
+            def cl = parser.parse("run-app", "-Dgrails.env=production", "-DmyProp=value", "foo", "bar", "--dev-mode")
 
         then:
             cl.commandName == 'run-app'
             cl.environment == 'production'
-            cl.systemProperties.size() == 1
+            cl.systemProperties.size() == 2
             cl.systemProperties['myProp'] == 'value'
             cl.remainingArgs.size() == 2
             cl.remainingArgs == ['foo', 'bar']
@@ -133,12 +131,12 @@ class CommandLineParserSpec extends Specification {
     void "Test parse command with environment, sys props, arguments and undeclared options with values"() {
        when:
             def parser = new CommandLineParser()
-            def cl = parser.parse("prod", "run-app", "-DmyProp=value", "foo", "bar", "--host=localhost")
+            def cl = parser.parse("run-app", "-Dgrails.env=production", "-DmyProp=value", "foo", "bar", "--host=localhost")
 
         then:
             cl.commandName == 'run-app'
             cl.environment == 'production'
-            cl.systemProperties.size() == 1
+            cl.systemProperties.size() == 2
             cl.systemProperties['myProp'] == 'value'
             cl.remainingArgs.size() == 2
             cl.remainingArgs == ['foo', 'bar']
@@ -149,12 +147,12 @@ class CommandLineParserSpec extends Specification {
     void "Test parse command with environment, sys props, arguments and undeclared options with values no equals"() {
         when:
         def parser = new CommandLineParser()
-        def cl = parser.parse("prod", "run-app", "-DmyProp=value", "foo", "bar", "--host", "localhost")
+        def cl = parser.parse("run-app", "-Dgrails.env=production", "-DmyProp=value", "foo", "bar", "--host", "localhost")
 
         then:
         cl.commandName == 'run-app'
         cl.environment == 'production'
-        cl.systemProperties.size() == 1
+        cl.systemProperties.size() == 2
         cl.systemProperties['myProp'] == 'value'
         cl.remainingArgs.size() == 2
         cl.remainingArgs == ['foo', 'bar']
@@ -165,7 +163,7 @@ class CommandLineParserSpec extends Specification {
     void "Test parse multiple flag values"() {
         when:
         def parser = new CommandLineParser()
-        def cl = parser.parse("prod", "run-app", "--host", "localhost", "--port", "8081", "foo")
+        def cl = parser.parse("run-app", "--host", "localhost", "--port", "8081", "foo", "-Dgrails.env=production")
 
         then:
         cl.commandName == 'run-app'
@@ -184,12 +182,12 @@ class CommandLineParserSpec extends Specification {
     void "Test parse command with environment, sys props with whitespaces, arguments and undeclared options with values"() {
         when:
             def parser = new CommandLineParser()
-            def cl = parser.parse("prod", "run-app", "\"-DmyProp=value with whitespace\"", "foo", "bar", "--host=localhost")
+            def cl = parser.parse("run-app", "-Dgrails.env=production", "\"-DmyProp=value with whitespace\"", "foo", "bar", "--host=localhost")
 
        then:
             cl.commandName == 'run-app'
             cl.environment == 'production'
-            cl.systemProperties.size() == 1
+            cl.systemProperties.size() == 2
             cl.systemProperties['myProp'] == 'value with whitespace'
             cl.remainingArgs.size() == 2
             cl.remainingArgs == ['foo', 'bar']
@@ -237,24 +235,24 @@ class CommandLineParserSpec extends Specification {
     void "Test parse string command with environment"() {
        when:
             def parser = new CommandLineParser()
-            def cl = parser.parseString("prod run-app")
+            def cl = parser.parseString("run-app -Dgrails.env=production")
 
         then:
             cl.commandName == 'run-app'
             cl.environment == 'production'
-            cl.systemProperties.size() == 0
+            cl.systemProperties.size() == 1
             cl.remainingArgs.size() == 0
     }
 
     void "Test parse string command with environment and sys props"() {
        when:
             def parser = new CommandLineParser()
-            def cl = parser.parseString("prod run-app -DmyProp=value")
+            def cl = parser.parseString("run-app -Dgrails.env=production -DmyProp=value")
 
         then:
             cl.commandName == 'run-app'
             cl.environment == 'production'
-            cl.systemProperties.size() == 1
+            cl.systemProperties.size() == 2
             cl.systemProperties['myProp'] == 'value'
             cl.remainingArgs.size() == 0
     }
@@ -262,12 +260,12 @@ class CommandLineParserSpec extends Specification {
     void "Test parse string command with environment and sys props and arguments"() {
        when:
             def parser = new CommandLineParser()
-            def cl = parser.parseString("prod run-app -DmyProp=value foo bar")
+            def cl = parser.parseString("run-app -Dgrails.env=production -DmyProp=value foo bar")
 
         then:
             cl.commandName == 'run-app'
             cl.environment == 'production'
-            cl.systemProperties.size() == 1
+            cl.systemProperties.size() == 2
             cl.systemProperties['myProp'] == 'value'
             cl.remainingArgs.size() == 2
             cl.remainingArgs == ['foo', 'bar']
@@ -277,12 +275,12 @@ class CommandLineParserSpec extends Specification {
     void "Test parse string command with environment, sys props, arguments and undeclared options"() {
        when:
             def parser = new CommandLineParser()
-            def cl = parser.parseString("prod run-app -DmyProp=value foo bar --dev-mode")
+            def cl = parser.parseString("run-app -Dgrails.env=production -DmyProp=value foo bar --dev-mode")
 
         then:
             cl.commandName == 'run-app'
             cl.environment == 'production'
-            cl.systemProperties.size() == 1
+            cl.systemProperties.size() == 2
             cl.systemProperties['myProp'] == 'value'
             cl.remainingArgs.size() == 2
             cl.remainingArgs == ['foo', 'bar']
@@ -293,12 +291,12 @@ class CommandLineParserSpec extends Specification {
     void "Test parse string command with environment, sys props, arguments and undeclared options with values"() {
        when:
             def parser = new CommandLineParser()
-            def cl = parser.parseString("prod run-app -DmyProp=value foo bar --host=localhost")
+            def cl = parser.parseString("run-app -Dgrails.env=production -DmyProp=value foo bar --host=localhost")
 
         then:
             cl.commandName == 'run-app'
             cl.environment == 'production'
-            cl.systemProperties.size() == 1
+            cl.systemProperties.size() == 2
             cl.systemProperties['myProp'] == 'value'
             cl.remainingArgs.size() == 2
             cl.remainingArgs == ['foo', 'bar']
@@ -310,12 +308,12 @@ class CommandLineParserSpec extends Specification {
     void "Test parse string command with environment, sys props with whitespaces, arguments and undeclared options with values"() {
         when:
             def parser = new CommandLineParser()
-            def cl = parser.parseString("prod run-app \"-DmyProp=value with whitespace\" foo bar --host=localhost")
+            def cl = parser.parseString("run-app -Dgrails.env=production \"-DmyProp=value with whitespace\" foo bar --host=localhost")
 
        then:
             cl.commandName == 'run-app'
             cl.environment == 'production'
-            cl.systemProperties.size() == 1
+            cl.systemProperties.size() == 2
             cl.systemProperties['myProp'] == 'value with whitespace'
             cl.remainingArgs.size() == 2
             cl.remainingArgs == ['foo', 'bar']
