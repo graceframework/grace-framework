@@ -75,6 +75,19 @@ class CommandLineParserSpec extends Specification {
             cl.remainingArgs.size() == 0
     }
 
+    void "Test parse command with env arg"() {
+        when:
+        def parser = new CommandLineParser()
+        def cl = parser.parse("run-app", "--env=production")
+
+        then:
+        cl.commandName == 'run-app'
+        cl.environment == 'production'
+        cl.isEnvironmentSet()
+        cl.systemProperties.size() == 0
+        cl.remainingArgs.size() == 0
+    }
+
     void "Test parse command with environment and sys props"() {
        when:
             def parser = new CommandLineParser()

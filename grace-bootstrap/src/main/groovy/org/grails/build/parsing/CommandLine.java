@@ -1,5 +1,5 @@
 /*
- * Copyright 2011-2024 the original author or authors.
+ * Copyright 2011-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -31,6 +31,8 @@ public interface CommandLine {
     String DEBUG_FORK = "debug-fork";
 
     String OFFLINE_ARGUMENT = "offline";
+
+    String ENV_ARGUMENT = "env";
 
     String VERBOSE_ARGUMENT = "verbose";
 

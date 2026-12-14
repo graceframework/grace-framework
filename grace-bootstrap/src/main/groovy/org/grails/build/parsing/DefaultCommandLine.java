@@ -89,23 +89,33 @@ public class DefaultCommandLine implements CommandLine {
 
     @Override
     public String getEnvironment() {
-        boolean useDefaultEnv = this.environment == null;
         String env = lookupEnvironmentForCommand();
 
         System.setProperty(Environment.KEY, env);
-        System.setProperty(Environment.DEFAULT, String.valueOf(useDefaultEnv));
+        System.setProperty(Environment.DEFAULT, String.valueOf(this.environment == null));
 
         return env;
     }
 
     @Override
     public String lookupEnvironmentForCommand() {
-        return System.getProperty(Environment.KEY) != null ? System.getProperty(Environment.KEY) : Environment.DEVELOPMENT.getName();
+        if (hasOption(CommandLine.ENV_ARGUMENT)) {
+            String env = String.valueOf(optionValue(CommandLine.ENV_ARGUMENT));
+            setEnvironment(env);
+            return env;
+        }
+        if (System.getProperty(Environment.KEY) != null) {
+            String env = System.getProperty(Environment.KEY);
+            setEnvironment(env);
+            return System.getProperty(Environment.KEY);
+        }
+
+        return Environment.DEVELOPMENT.getName();
     }
 
     @Override
     public boolean isEnvironmentSet() {
-        return this.environment != null;
+        return this.environment != null || hasOption(CommandLine.ENV_ARGUMENT) || System.getProperty(Environment.KEY) != null;
     }
 
     public void setCommandName(String cmd) {
