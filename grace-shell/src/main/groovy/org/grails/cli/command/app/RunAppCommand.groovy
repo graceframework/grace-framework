@@ -18,6 +18,7 @@ package org.grails.cli.command.app
 import org.gradle.tooling.BuildCancelledException
 
 import grails.build.logging.GrailsConsole
+import grails.util.Environment
 
 import org.grails.build.parsing.CommandLine
 import org.grails.cli.GrailsCli
@@ -74,8 +75,11 @@ class RunAppCommand implements ProjectCommand {
         }
 
         try {
-            String env = commandLine.optionValue('env') ?: commandLine.optionValue('e') ?: 'dev'
-            System.setProperty('grails.env', env)
+            String env = System.getProperty(Environment.KEY)
+            if (!env) {
+                env = commandLine.optionValue(ENV_ARGUMENT) ?: commandLine.optionValue('e') ?: Environment.DEVELOPMENT.name
+            }
+            System.setProperty(Environment.KEY, env)
 
             def gradle = new GradleInvoker(executionContext)
 
