@@ -16,6 +16,7 @@
 package org.grails.cli.command.console
 
 import grails.build.logging.GrailsConsole
+import grails.util.Environment
 
 import org.grails.build.parsing.CommandLine
 import org.grails.cli.GrailsCli
@@ -24,6 +25,7 @@ import org.grails.cli.command.ExecutionContext
 import org.grails.cli.command.ProjectCommand
 import org.grails.cli.gradle.GradleInvoker
 
+import static org.grails.build.parsing.CommandLine.ENV_ARGUMENT
 import static org.grails.build.parsing.CommandLine.HELP_ARGUMENT
 import static org.grails.build.parsing.CommandLine.VERBOSE_ARGUMENT
 
@@ -51,6 +53,7 @@ class ConsoleCommand implements ProjectCommand {
     private void populateDescription() {
         description.flag(name: HELP_ARGUMENT, aliases: '-h', type: 'boolean', description: "Print the options and usage", required: false)
         description.flag(name: VERBOSE_ARGUMENT, type: 'boolean', description: 'Show verbose output', required: false)
+        description.flag(name: ENV_ARGUMENT, aliases: '-e', type: 'string', description: 'The environment to run in (e.g. test / dev / prod).', banner: 'ENV', required: false)
         description.flag(name: 'debug-jvm', type: 'boolean', description: 'Starts the JVM in debug mode allowing attachment of a remote debugger', required: false)
     }
 
@@ -58,10 +61,16 @@ class ConsoleCommand implements ProjectCommand {
     boolean handle(ExecutionContext executionContext) {
         GrailsConsole console = executionContext.console
         CommandLine commandLine = executionContext.commandLine
-        if (commandLine.hasOption(CommandLine.HELP_ARGUMENT) || commandLine.hasOption('h')) {
+        if (commandLine.hasOption(HELP_ARGUMENT) || commandLine.hasOption('h')) {
             printCommandHelp(console)
             return true
         }
+
+        String env = System.getProperty(Environment.KEY)
+        if (!env) {
+            env = commandLine.optionValue(ENV_ARGUMENT) ?: commandLine.optionValue('e') ?: Environment.DEVELOPMENT.name
+        }
+        System.setProperty(Environment.KEY, env)
 
         try {
             boolean isIm = GrailsCli.isInteractiveModeActive()

@@ -377,6 +377,7 @@ class GrailsGradlePlugin extends GroovyPlugin {
                 console.systemProperty BuildSettings.APP_BASE_DIR, project.projectDir.absolutePath
                 console.systemProperty 'spring.devtools.restart.enabled', false
                 console.systemProperty 'spring.output.ansi.enabled', 'always'
+                console.systemProperty Environment.KEY, System.getProperty(Environment.KEY, Environment.DEVELOPMENT.getName())
                 console.classpath = buildClasspath(project, runtimeClasspath, consoleConfiguration)
                 console.mainClass.set('grails.ui.console.GrailsConsole')
             }
