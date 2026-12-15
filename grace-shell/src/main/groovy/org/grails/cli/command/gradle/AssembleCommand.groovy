@@ -28,6 +28,7 @@ import org.grails.cli.command.ProjectCommand
 import org.grails.cli.gradle.GradleInvoker
 import org.grails.cli.gradle.GradleUtil
 
+import static org.grails.build.parsing.CommandLine.ENV_ARGUMENT
 import static org.grails.build.parsing.CommandLine.HELP_ARGUMENT
 
 /**
@@ -55,13 +56,14 @@ class AssembleCommand implements ProjectCommand {
     private void populateDescription() {
         description.flag(name: 'clean', type: 'boolean', description: "Execute 'clean' prior to creating WAR", required: false)
         description.flag(name: HELP_ARGUMENT, aliases: '-h', type: 'boolean', description: "Print the options and usage", required: false)
+        description.flag(name: ENV_ARGUMENT, aliases: '-e', type: 'string', description: "The environment to run 'assemble' in (e.g. test / dev / prod), default: prod", banner: 'ENV', required: false)
     }
 
     @Override
     boolean handle(ExecutionContext executionContext) {
         GrailsConsole console = executionContext.console
         CommandLine commandLine = executionContext.commandLine
-        if (commandLine.hasOption(CommandLine.HELP_ARGUMENT) || commandLine.hasOption('h')) {
+        if (commandLine.hasOption(HELP_ARGUMENT) || commandLine.hasOption('h')) {
             printCommandHelp(console)
             return true
         }
@@ -76,10 +78,11 @@ class AssembleCommand implements ProjectCommand {
 
             // configure environment to production if it is not specified
             if (!commandLine.isEnvironmentSet()) {
-                System.setProperty('grails.env', 'production')
+                String env = commandLine.optionValue(ENV_ARGUMENT) ?: commandLine.optionValue('e') ?: Environment.PRODUCTION.name
+                System.setProperty(Environment.KEY, env)
             }
             else {
-                System.setProperty('grails.env', commandLine.environment)
+                System.setProperty(Environment.KEY, commandLine.environment)
             }
 
             Environment.reset()
