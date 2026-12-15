@@ -1,5 +1,5 @@
 /*
- * Copyright 2004-2025 the original author or authors.
+ * Copyright 2004-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -37,9 +37,7 @@ import org.grails.core.artefact.ControllerArtefactHandler
 @Slf4j
 class ControllersGrailsPlugin extends Plugin implements PriorityOrdered {
 
-    def watchedResources = ['file:./grails-app/controllers/**/*Controller.groovy',
-                            'file:./app/controllers/**/*Controller.groovy',
-                            'file:./plugins/*/grails-app/controllers/**/*Controller.groovy',
+    def watchedResources = ['file:./app/controllers/**/*Controller.groovy',
                             'file:./plugins/*/app/controllers/**/*Controller.groovy']
 
     def version = GrailsUtil.getGrailsVersion()

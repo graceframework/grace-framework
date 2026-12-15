@@ -1,5 +1,5 @@
 /*
- * Copyright 2002-2025 the original author or authors.
+ * Copyright 2002-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -442,15 +442,12 @@ class IOUtils {
             String fileName = className.replace('.' as char, File.separatorChar) + '.groovy'
             List<File> allDirs = [new File(applicationDir, 'src/main/groovy')]
 
-            for (String dir : ['grails-app', 'app']) {
-                File grailsAppDir = new File(applicationDir, dir)
-                if (grailsAppDir.exists()) {
-                    grailsAppDir.eachFile(FileType.DIRECTORIES) { File d ->
-                        if (!d.isHidden() && !d.name.startsWith('.')) {
-                            allDirs.add(d)
-                        }
+            File grailsAppDir = new File(applicationDir, BuildSettings.GRAILS_APP_PATH)
+            if (grailsAppDir.exists()) {
+                grailsAppDir.eachFile(FileType.DIRECTORIES) { File d ->
+                    if (!d.isHidden() && !d.name.startsWith('.')) {
+                        allDirs.add(d)
                     }
-                    break
                 }
             }
             for (File dir in allDirs) {
@@ -518,10 +515,8 @@ class IOUtils {
     private static File findGrailsApp(File file) {
         File parent = file.parentFile
         while (parent != null) {
-            for (String dir : ['grails-app', 'app']) {
-                if (new File(parent, dir).isDirectory()) {
-                    return parent
-                }
+            if (new File(parent, BuildSettings.GRAILS_APP_PATH).isDirectory()) {
+                return parent
             }
             parent = parent.parentFile
         }

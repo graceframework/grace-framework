@@ -34,6 +34,7 @@ import org.grails.core.exceptions.GrailsConfigurationException
  * Configures services in the Spring context.
  *
  * @author Graeme Rocher
+ * @author Michael Yan
  * @since 0.4
  */
 @Slf4j
@@ -42,9 +43,7 @@ class ServicesGrailsPlugin extends Plugin implements PriorityOrdered {
     def version = GrailsUtil.getGrailsVersion()
     def loadAfter = ['hibernate']
 
-    def watchedResources = ['file:./grails-app/services/**/*Service.groovy',
-                            'file:./plugins/*/grails-app/services/**/*Service.groovy',
-                            'file:./app/services/**/*Service.groovy',
+    def watchedResources = ['file:./app/services/**/*Service.groovy',
                             'file:./plugins/*/app/services/**/*Service.groovy']
 
     Closure doWithSpring() {

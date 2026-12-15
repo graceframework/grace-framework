@@ -35,10 +35,10 @@ class GrailsConventionGroovyPageLocatorSpec extends Specification {
     }
     void "Test find template with controller instance and view name"() {
         given: "a simple resource loader with a path to the view"
-            resourceLoader.resources["/grails-app/views/test/_bar.gsp"] = new ByteArrayResource("contents".bytes) {
+            resourceLoader.resources["/app/views/test/_bar.gsp"] = new ByteArrayResource("contents".bytes) {
                 @Override
                 URL getURL() {
-                    return new URL("file://myapp/grails-app/views/test/_bar.gsp")
+                    return new URL("file://myapp/app/views/test/_bar.gsp")
                 }
             }
         when: "The controller and template name is specified"
@@ -57,7 +57,7 @@ class GrailsConventionGroovyPageLocatorSpec extends Specification {
 
     void "Test find view with controller instance and view name"() {
         given: "a simple resource loader with a path to the view"
-            resourceLoader.resources["/grails-app/views/test/bar.gsp"] = new ByteArrayResource("contents".bytes)
+            resourceLoader.resources["/app/views/test/bar.gsp"] = new ByteArrayResource("contents".bytes)
         when: "The controller and view name is specified"
             def source = pageLocator.findView(new TestController(), "bar")
         then: "the script source is found"
@@ -75,8 +75,8 @@ class GrailsConventionGroovyPageLocatorSpec extends Specification {
             def webRequest = GrailsWebMockUtil.bindMockWebRequest()
 
         when: "The controller and view name is specified as well as a response format of xml"
-            resourceLoader.resources["/grails-app/views/test/bar.xml.gsp"] = new ByteArrayResource("contents".bytes)
-            resourceLoader.resources["/grails-app/views/test/bar.gsp"] = new ByteArrayResource("contents".bytes)
+            resourceLoader.resources["/app/views/test/bar.xml.gsp"] = new ByteArrayResource("contents".bytes)
+            resourceLoader.resources["/app/views/test/bar.gsp"] = new ByteArrayResource("contents".bytes)
 
             webRequest.request.setAttribute(GrailsApplicationAttributes.RESPONSE_FORMAT, "xml")
             def source = pageLocator.findView(new TestController(), "bar")
@@ -104,12 +104,12 @@ class GrailsConventionGroovyPageLocatorSpec extends Specification {
 
     void "Test find view with controller instance and view name from plugin"() {
         given: "a valid path to a plugin view"
-            resourceLoader.resources["/grails-app/views/plugins/core-${GrailsUtil.grailsVersion}/grails-app/views/bar.gsp"] = new ByteArrayResource("contents".bytes)
+            resourceLoader.resources["/app/views/plugins/core-${GrailsUtil.grailsVersion}/app/views/bar.gsp"] = new ByteArrayResource("contents".bytes)
         when: "The controller from a plugin and view name is specified"
             def source = pageLocator.findView(new PluginController(), "bar")
         then: "the script source is found"
             source != null
-            source.URI == "/plugins/core-${GrailsUtil.grailsVersion}/grails-app/views/bar.gsp"
+            source.URI == "/plugins/core-${GrailsUtil.grailsVersion}/app/views/bar.gsp"
 
         when:"A non-existent view is queried"
             source = pageLocator.findView(new PluginController(), "notThere")
@@ -119,7 +119,7 @@ class GrailsConventionGroovyPageLocatorSpec extends Specification {
 
     void "Test find view with controller name and view name"() {
         given: "a simple resource loader with a path to the view"
-            resourceLoader.resources["/grails-app/views/foo/bar.gsp"] = new ByteArrayResource("contents".bytes)
+            resourceLoader.resources["/app/views/foo/bar.gsp"] = new ByteArrayResource("contents".bytes)
         when: "The controller and view name is specified"
             def source = pageLocator.findView("foo", "bar")
         then: "the script source is found"
@@ -134,10 +134,10 @@ class GrailsConventionGroovyPageLocatorSpec extends Specification {
 
     void "Test find view by path"() {
         given: "a simple resource loader with a path to the view"
-            resourceLoader.resources["/grails-app/views/foo/bar.gsp"] = new ByteArrayResource("contents".bytes) {
+            resourceLoader.resources["/app/views/foo/bar.gsp"] = new ByteArrayResource("contents".bytes) {
                 @Override
                 URL getURL() {
-                    return new URL("file://myapp/grails-app/views/foo/bar.gsp")
+                    return new URL("file://myapp/app/views/foo/bar.gsp")
                 }
             }
         when: "The controller and view name is specified"
@@ -173,7 +173,7 @@ class GrailsConventionGroovyPageLocatorSpec extends Specification {
 
     void "Test find template by controller and template name"() {
         given: "a simple resource loader with a path to the view"
-            resourceLoader.resources["/grails-app/views/foo/_bar.gsp"] = new ByteArrayResource("contents".bytes)
+            resourceLoader.resources["/app/views/foo/_bar.gsp"] = new ByteArrayResource("contents".bytes)
         when: "The controller and view name is specified"
             def source = pageLocator.findTemplate("foo", "bar")
         then: "the script source is found"
@@ -188,7 +188,7 @@ class GrailsConventionGroovyPageLocatorSpec extends Specification {
 
     void "Test find template by path"() {
         given: "a simple resource loader with a path to the view"
-            resourceLoader.resources["/grails-app/views/foo/_bar.gsp"] = new ByteArrayResource("contents".bytes)
+            resourceLoader.resources["/app/views/foo/_bar.gsp"] = new ByteArrayResource("contents".bytes)
         when: "The controller and view name is specified"
             def source = pageLocator.findTemplateByPath("/foo/bar")
         then: "the script source is found"

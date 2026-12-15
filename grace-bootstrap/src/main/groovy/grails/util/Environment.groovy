@@ -348,7 +348,7 @@ enum Environment {
     }
 
     /**
-     * This method will return true if the 'grails-app' directory was found, regardless of whether reloading is active or not
+     * This method will return true if the 'app' directory was found, regardless of whether reloading is active or not
      *
      * @return True if the development sources are present
      */
@@ -646,7 +646,7 @@ enum Environment {
             location = System.getProperty(BuildSettings.APP_BASE_DIR)
         }
         if (!hasLocation(location)) {
-            String file = ['grails-app', 'app', 'settings.gradle'].find { new File('.', it).exists() }
+            String file = ['app', 'settings.gradle'].find { new File('.', it).exists() }
             if (file == 'settings.gradle') {
                 location = IOUtils.findApplicationDirectory()
             }

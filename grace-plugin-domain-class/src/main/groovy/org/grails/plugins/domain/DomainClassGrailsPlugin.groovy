@@ -1,5 +1,5 @@
 /*
- * Copyright 2004-2024 the original author or authors.
+ * Copyright 2004-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -29,9 +29,7 @@ import grails.util.GrailsUtil
  */
 class DomainClassGrailsPlugin extends Plugin implements PriorityOrdered {
 
-    def watchedResources = ['file:./grails-app/domain/**/*.groovy',
-                            'file:./plugins/*/grails-app/domain/**/*.groovy',
-                            'file:./app/domain/**/*.groovy',
+    def watchedResources = ['file:./app/domain/**/*.groovy',
                             'file:./plugins/*/app/domain/**/*.groovy']
 
     def version = GrailsUtil.getGrailsVersion()

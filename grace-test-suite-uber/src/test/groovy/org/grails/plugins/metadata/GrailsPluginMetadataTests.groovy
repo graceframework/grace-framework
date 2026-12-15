@@ -27,7 +27,7 @@ class GrailsPluginMetadataTests {
         assertEquals "/plugins/controllers-${GrailsUtil.grailsVersion}".toString(), pluginManager.getPluginPathForInstance(new Test1())
         assertNull pluginManager.getPluginPathForInstance(new Test3())
 
-        assertEquals "/plugins/controllers-${GrailsUtil.grailsVersion}/grails-app/views".toString(), pluginManager.getPluginViewsPathForClass(Test1)
+        assertEquals "/plugins/controllers-${GrailsUtil.grailsVersion}/app/views".toString(), pluginManager.getPluginViewsPathForClass(Test1)
         assertNull pluginManager.getPluginViewsPathForClass(Test3)
     }
 }

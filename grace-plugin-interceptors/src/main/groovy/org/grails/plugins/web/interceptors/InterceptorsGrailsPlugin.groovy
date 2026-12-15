@@ -1,5 +1,5 @@
 /*
- * Copyright 2015-2022 the original author or authors.
+ * Copyright 2015-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -38,8 +38,7 @@ class InterceptorsGrailsPlugin extends Plugin implements PriorityOrdered {
     def version = GrailsUtil.getGrailsVersion()
     def dependsOn = [controllers: version, urlMappings: version]
     def loadAfter = ['controllers']
-    def watchedResources = ['file:./grails-app/controllers/**/*Interceptor.groovy',
-                            'file:./app/controllers/**/*Interceptor.groovy']
+    def watchedResources = ['file:./app/controllers/**/*Interceptor.groovy']
 
     GrailsInterceptorHandlerInterceptorAdapter interceptorAdapter
 

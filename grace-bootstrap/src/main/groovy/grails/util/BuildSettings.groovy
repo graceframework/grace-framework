@@ -1,5 +1,5 @@
 /*
- * Copyright 2008-2025 the original author or authors.
+ * Copyright 2008-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -303,18 +303,15 @@ class BuildSettings {
         else if (System.getenv('GRAILS_APP_PATH')) {
             GRAILS_APP_DIR = new File(BASE_DIR, System.getenv('GRAILS_APP_PATH'))
         }
-        else if (new File(BASE_DIR, 'app').exists()) {
-            GRAILS_APP_DIR = new File(BASE_DIR, 'app')
-        }
         else {
-            GRAILS_APP_DIR = new File(BASE_DIR, 'grails-app')
+            GRAILS_APP_DIR = new File(BASE_DIR, 'app')
         }
         GRAILS_APP_DIR_PRESENT = GRAILS_APP_DIR?.exists()
         if (GRAILS_APP_DIR_PRESENT) {
             GRAILS_APP_PATH = GRAILS_APP_DIR.absolutePath.substring(GRAILS_APP_DIR.absolutePath.lastIndexOf(File.separator) + 1)
         }
         else {
-            GRAILS_APP_PATH = 'grails-app'
+            GRAILS_APP_PATH = 'app'
         }
 
         String projectTargetDir = System.getProperty(PROJECT_TARGET_DIR)

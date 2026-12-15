@@ -1,5 +1,5 @@
 /*
- * Copyright 2014-2023 the original author or authors.
+ * Copyright 2014-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -40,7 +40,7 @@ class ResourceUtils {
 
     @Memoized
     static Iterable<String> getProjectPackageNames(File baseDir) {
-        File rootDir = baseDir ? new File(baseDir, 'grails-app') : null
+        File rootDir = baseDir ? new File(baseDir, BuildSettings.GRAILS_APP_PATH) : null
         Set<String> packageNames = []
         if (rootDir?.exists()) {
             File[] allFiles = rootDir.listFiles()

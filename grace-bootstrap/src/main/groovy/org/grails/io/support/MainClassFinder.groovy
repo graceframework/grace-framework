@@ -107,8 +107,7 @@ class MainClassFinder {
 
             while (parent != null) {
                 if (new File(parent, 'build.gradle').exists()
-                        || new File(parent, 'grails-app').exists()
-                        || new File(parent, 'app').exists()) {
+                        || new File(parent, BuildSettings.GRAILS_APP_PATH).exists()) {
                     return parent
                 }
                 parent = parent.parentFile

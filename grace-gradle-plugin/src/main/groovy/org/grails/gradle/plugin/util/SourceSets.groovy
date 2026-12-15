@@ -1,5 +1,5 @@
 /*
- * Copyright 2014-2025 the original author or authors.
+ * Copyright 2014-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,7 +27,6 @@ import org.grails.gradle.plugin.core.GrailsExtension
 
 import static org.grails.gradle.plugin.util.BuildSettings.APP_DIR
 import static org.grails.gradle.plugin.util.BuildSettings.APP_PATH
-import static org.grails.gradle.plugin.util.BuildSettings.DEFAULT_GRACE_APP_PATH
 import static org.grails.gradle.plugin.util.BuildSettings.DEFAULT_GRAILS_APP_PATH
 
 /**
@@ -103,24 +102,7 @@ class SourceSets {
     }
 
     /**
-     * Resolve the directory of Grails app, for examples, 'grails-app', 'app'.
-     *
-     * @param project the Gradle project
-     * @return the directory of Grails application
-     * @deprecated since 2024.0.0, in favor of {@link #resolveGrailsAppPath(Project)}
-     */
-    @Deprecated(since = '2024.0.0', forRemoval = true)
-    static String resolveGrailsAppDir(Project project) {
-        List<String> grailsAppDirs = [DEFAULT_GRAILS_APP_PATH, DEFAULT_GRACE_APP_PATH]
-        String grailsAppDir = grailsAppDirs.find { String dir -> project.file(dir).exists() }
-        if (!grailsAppDir) {
-            throw new GradleException("Grace requires an application directory : 'grails-app' or 'app'.")
-        }
-        grailsAppDir
-    }
-
-    /**
-     * Resolve the directory of Grails app, for examples, 'grails-app', 'app', but you can always configure it.
+     * Resolve the directory of Grace app, for examples, 'app', but you can always configure it.
      *
      * @param project the Gradle project
      * @return the directory of Grails application
@@ -168,7 +150,7 @@ class SourceSets {
         if (appDir.exists()) {
             return appPath
         }
-        else if (appPath != DEFAULT_GRACE_APP_PATH && System.getProperty('grails.gradle.app-path.checked') != 'true') {
+        else if (appPath != DEFAULT_GRAILS_APP_PATH && System.getProperty('grails.gradle.app-path.checked') != 'true') {
             System.setProperty('grails.gradle.app-path.checked', 'true')
             throw new GradleException("Grace requires an application directory : [$appDir] not exist, please check it again!")
         }

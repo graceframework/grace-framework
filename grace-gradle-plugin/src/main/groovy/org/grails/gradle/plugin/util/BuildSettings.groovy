@@ -1,5 +1,5 @@
 /*
- * Copyright 2022-2025 the original author or authors.
+ * Copyright 2022-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -60,13 +60,14 @@ class BuildSettings {
     public static final String PROJECT_CLASSES_DIR = 'grails.project.class.dir'
 
     /**
-     * The default app path of Grails.
+     * The default app path of Grace is app now,
+     * but you can configure it in build.gradle to support the Grails's grails-app.
+     * <code>
+     *     grails {
+     *         appPath = 'grails-app'
+     *     }
+     * </code>
      */
-    public static final String DEFAULT_GRAILS_APP_PATH = 'grails-app'
-
-    /**
-     * The default app path of Grace.
-     */
-    public static final String DEFAULT_GRACE_APP_PATH = 'app'
+    public static final String DEFAULT_GRAILS_APP_PATH = 'app'
 
 }

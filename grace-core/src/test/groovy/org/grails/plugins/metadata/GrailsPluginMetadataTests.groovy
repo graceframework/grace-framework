@@ -29,7 +29,7 @@ class GrailsPluginMetadataTests {
         assertEquals "/plugins/test-two-1.2", pluginManager.getPluginPathForInstance(new Test2())
         assertNull pluginManager.getPluginPathForInstance(new Test3())
 
-        assertEquals "/plugins/test-1.0/grails-app/views", pluginManager.getPluginViewsPathForClass(Test1)
+        assertEquals "/plugins/test-1.0/app/views", pluginManager.getPluginViewsPathForClass(Test1)
         assertNull pluginManager.getPluginViewsPathForClass(Test3)
     }
 }

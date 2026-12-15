@@ -1,5 +1,5 @@
 /*
- * Copyright 2004-2024 the original author or authors.
+ * Copyright 2004-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -90,7 +90,7 @@ public class DefaultGrailsPluginTests {
     protected void onSetUp() {
         versioned = gcl.parseClass("class MyGrailsPlugin {\n" +
                         "def version = 1.1;" +
-                        "def watchedResources = [\"file:./grails-app/taglib/**/*TagLib.groovy\", \"./grails-app/controller/**/*.groovy\", \"file:/absolutePath/**/*.gsp\" ]\n" +
+                        "def watchedResources = [\"file:./app/taglibs/**/*TagLib.groovy\", \"./app/controllers/**/*.groovy\", \"file:/absolutePath/**/*.gsp\" ]\n" +
                         "def doWithSpring = {" +
                         "classEditor(org.springframework.beans.propertyeditors.ClassEditor,application.classLoader)" +
                         "}\n" +
@@ -264,8 +264,8 @@ public class DefaultGrailsPluginTests {
     @Test
     public void testWatchedResources() {
         GrailsPlugin versionPlugin = new DefaultGrailsPlugin(versioned, ga);
-        assertEquals(versionPlugin.getWatchedResourcePatterns().get(0).getDirectory().getPath(), "./grails-app/taglib".replace("/", File.separator));
-        assertEquals(versionPlugin.getWatchedResourcePatterns().get(1).getDirectory().getPath(), "./grails-app/controller".replace("/", File.separator));
+        assertEquals(versionPlugin.getWatchedResourcePatterns().get(0).getDirectory().getPath(), "./app/taglibs".replace("/", File.separator));
+        assertEquals(versionPlugin.getWatchedResourcePatterns().get(1).getDirectory().getPath(), "./app/controllers".replace("/", File.separator));
         assertEquals(versionPlugin.getWatchedResourcePatterns().get(2).getDirectory().getPath(), "/absolutePath".replace("/", File.separator));
     }
 }
