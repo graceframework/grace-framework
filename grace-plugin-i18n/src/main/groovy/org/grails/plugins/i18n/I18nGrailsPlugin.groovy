@@ -39,8 +39,8 @@ import org.grails.spring.context.support.ReloadableResourceBundleMessageSource
 class I18nGrailsPlugin extends Plugin implements PriorityOrdered {
 
     String version = GrailsUtil.getGrailsVersion()
-    def watchedResources = ['file:./app/i18n/**/*.properties',
-                            'file:./plugins/*/app/i18n/**/*.properties']
+    def watchedResources = ['file:./@appPath@/i18n/**/*.properties',
+                            'file:./plugins/*/@appPath@/i18n/**/*.properties']
 
     @Override
     Closure doWithSpring() {

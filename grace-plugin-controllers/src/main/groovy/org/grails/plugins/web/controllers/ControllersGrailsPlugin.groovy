@@ -37,8 +37,8 @@ import org.grails.core.artefact.ControllerArtefactHandler
 @Slf4j
 class ControllersGrailsPlugin extends Plugin implements PriorityOrdered {
 
-    def watchedResources = ['file:./app/controllers/**/*Controller.groovy',
-                            'file:./plugins/*/app/controllers/**/*Controller.groovy']
+    def watchedResources = ['file:./@appPath@/controllers/**/*Controller.groovy',
+                            'file:./plugins/*/@appPath@/controllers/**/*Controller.groovy']
 
     def version = GrailsUtil.getGrailsVersion()
     def observe = ['domainClass']

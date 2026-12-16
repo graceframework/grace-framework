@@ -37,7 +37,7 @@ class CodecsGrailsPlugin extends Plugin implements PriorityOrdered {
 
     def version = GrailsUtil.getGrailsVersion()
     def dependsOn = [core: version]
-    def watchedResources = ['file:./app/utils/**/*Codec.groovy']
+    def watchedResources = ['file:./@appPath@/utils/**/*Codec.groovy']
     def providedArtefacts = [
             HTMLCodec,
             HTML4Codec,

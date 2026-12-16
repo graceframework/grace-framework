@@ -38,7 +38,7 @@ class InterceptorsGrailsPlugin extends Plugin implements PriorityOrdered {
     def version = GrailsUtil.getGrailsVersion()
     def dependsOn = [controllers: version, urlMappings: version]
     def loadAfter = ['controllers']
-    def watchedResources = ['file:./app/controllers/**/*Interceptor.groovy']
+    def watchedResources = ['file:./@appPath@/controllers/**/*Interceptor.groovy']
 
     GrailsInterceptorHandlerInterceptorAdapter interceptorAdapter
 

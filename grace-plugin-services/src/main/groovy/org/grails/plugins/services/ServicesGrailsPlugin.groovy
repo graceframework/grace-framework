@@ -43,8 +43,8 @@ class ServicesGrailsPlugin extends Plugin implements PriorityOrdered {
     def version = GrailsUtil.getGrailsVersion()
     def loadAfter = ['hibernate']
 
-    def watchedResources = ['file:./app/services/**/*Service.groovy',
-                            'file:./plugins/*/app/services/**/*Service.groovy']
+    def watchedResources = ['file:./@appPath@/services/**/*Service.groovy',
+                            'file:./plugins/*/@appPath@/services/**/*Service.groovy']
 
     Closure doWithSpring() {
         { ->

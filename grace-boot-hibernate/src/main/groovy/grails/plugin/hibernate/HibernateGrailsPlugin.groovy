@@ -45,7 +45,7 @@ class HibernateGrailsPlugin extends Plugin {
 
     def observe = ['domainClass']
     def loadAfter = ['controllers', 'domainClass']
-    def watchedResources = ['file:./app/conf/hibernate/**.xml']
+    def watchedResources = ['file:./@appPath@/conf/hibernate/**.xml']
     def pluginExcludes = ['src/templates/**']
 
     Closure doWithSpring() {

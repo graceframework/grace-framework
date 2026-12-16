@@ -29,8 +29,8 @@ import grails.util.GrailsUtil
  */
 class DomainClassGrailsPlugin extends Plugin implements PriorityOrdered {
 
-    def watchedResources = ['file:./app/domain/**/*.groovy',
-                            'file:./plugins/*/app/domain/**/*.groovy']
+    def watchedResources = ['file:./@appPath@/domain/**/*.groovy',
+                            'file:./plugins/*/@appPath@/domain/**/*.groovy']
 
     def version = GrailsUtil.getGrailsVersion()
     def loadAfter = ['controllers', 'dataSource']

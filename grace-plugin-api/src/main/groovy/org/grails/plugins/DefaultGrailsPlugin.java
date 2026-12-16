@@ -51,6 +51,7 @@ import org.springframework.core.io.DescriptiveResource;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.util.ReflectionUtils;
+import org.springframework.util.StringUtils;
 
 import grails.core.ArtefactHandler;
 import grails.core.GrailsApplication;
@@ -61,6 +62,7 @@ import grails.plugins.GrailsPluginManager;
 import grails.plugins.Plugin;
 import grails.plugins.exceptions.PluginException;
 import grails.spring.BeanBuilder;
+import grails.util.BuildSettings;
 import grails.util.CollectionUtils;
 import grails.util.Environment;
 import grails.util.GrailsArrayUtils;
@@ -410,12 +412,10 @@ public class DefaultGrailsPlugin extends AbstractGrailsPlugin implements ParentA
 
             for (Object ref : resourceList) {
                 String stringRef = ref.toString();
-                if (warDeployed) {
-                    addBaseLocationPattern(resourceListTmp, baseLocation, stringRef);
+                if (stringRef.contains("@appPath")) {
+                    stringRef = StringUtils.replace(stringRef, "@appPath@", BuildSettings.GRAILS_APP_PATH);
                 }
-                else {
-                    addBaseLocationPattern(resourceListTmp, baseLocation, stringRef);
-                }
+                addBaseLocationPattern(resourceListTmp, baseLocation, stringRef);
             }
 
             this.watchedResourcePatternReferences = new String[resourceListTmp.size()];

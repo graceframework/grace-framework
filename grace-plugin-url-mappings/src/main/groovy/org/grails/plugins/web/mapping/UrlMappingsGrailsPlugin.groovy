@@ -34,7 +34,7 @@ import org.grails.web.mapping.CachingLinkGenerator
  */
 class UrlMappingsGrailsPlugin extends Plugin implements PriorityOrdered {
 
-    def watchedResources = ['file:./app/controllers/*UrlMappings.groovy']
+    def watchedResources = ['file:./@appPath@/controllers/*UrlMappings.groovy']
 
     def version = GrailsUtil.getGrailsVersion()
     def dependsOn = [core: version]

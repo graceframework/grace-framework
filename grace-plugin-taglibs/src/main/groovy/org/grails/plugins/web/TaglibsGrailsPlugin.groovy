@@ -48,8 +48,8 @@ class TaglibsGrailsPlugin extends Plugin implements Ordered {
     def dependsOn = [core: GrailsUtil.getGrailsVersion()]
 
     def watchedResources = [
-            "file:./app/taglibs/**/*TagLib.groovy",
-            "file:./plugins/*/app/taglibs/**/*TagLib.groovy"
+            "file:./@appPath@/taglibs/**/*TagLib.groovy",
+            "file:./plugins/*/@appPath@/taglibs/**/*TagLib.groovy"
     ]
 
     def providedArtefacts = [

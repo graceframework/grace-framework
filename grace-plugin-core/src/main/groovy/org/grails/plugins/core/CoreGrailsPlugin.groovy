@@ -45,10 +45,10 @@ import org.grails.spring.beans.support.PropertiesEditor
 class CoreGrailsPlugin extends Plugin implements PriorityOrdered {
 
     def version = GrailsUtil.getGrailsVersion()
-    def watchedResources = ['file:./app/conf/spring/resources.xml',
-                            'file:./app/conf/spring/resources.groovy',
-                            'file:./app/conf/application.groovy',
-                            'file:./app/conf/application.yml']
+    def watchedResources = ['file:./@appPath@/conf/spring/resources.xml',
+                            'file:./@appPath@/conf/spring/resources.groovy',
+                            'file:./@appPath@/conf/application.groovy',
+                            'file:./@appPath@/conf/application.yml']
 
     @Override
     Closure doWithSpring() {
