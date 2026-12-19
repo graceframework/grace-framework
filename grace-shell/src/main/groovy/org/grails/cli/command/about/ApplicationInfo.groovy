@@ -37,8 +37,8 @@ class ApplicationInfo {
 
     static String getInfo() {
         StringBuilder appInfo = new StringBuilder()
-        appInfo.append('%nName:               ').append(appName)
-        appInfo.append('%nVersion:            ').append(appVersion)
+        appInfo.append('%nName:               ').append(appName ?: '')
+        appInfo.append('%nVersion:            ').append(appVersion ?: '')
 
         appInfo.append('%nApplication root:   ').append(appRoot)
         appInfo.append('%nEnvironment:        ').append(appEnvironment)

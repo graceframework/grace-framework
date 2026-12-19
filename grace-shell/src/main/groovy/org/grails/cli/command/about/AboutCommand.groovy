@@ -58,7 +58,7 @@ class AboutCommand implements ProjectCommand {
     boolean handle(ExecutionContext executionContext) {
         GrailsConsole console = executionContext.console
         CommandLine commandLine = executionContext.commandLine
-        if (commandLine.hasOption(CommandLine.HELP_ARGUMENT) || commandLine.hasOption('h')) {
+        if (commandLine.hasOption(HELP_ARGUMENT) || commandLine.hasOption('h')) {
             printCommandHelp(console)
             return true
         }
@@ -66,8 +66,8 @@ class AboutCommand implements ProjectCommand {
         try {
             console.addStatus("About your application's environment")
             console.println()
-            console.println('Name:               ' + ApplicationInfo.appName)
-            console.println('Version:            ' + ApplicationInfo.appVersion)
+            console.println('Name:               ' + (ApplicationInfo.appName ?: ''))
+            console.println('Version:            ' + (ApplicationInfo.appVersion ?: ''))
             console.println('Application root:   ' + ApplicationInfo.appRoot)
             console.println('Environment:        ' + ApplicationInfo.appEnvironment)
             console.println()
