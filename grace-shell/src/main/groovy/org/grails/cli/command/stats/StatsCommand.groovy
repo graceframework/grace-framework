@@ -94,7 +94,7 @@ class StatsCommand implements ProjectCommand {
     boolean handle(ExecutionContext executionContext) {
         GrailsConsole console = executionContext.console
         CommandLine commandLine = executionContext.commandLine
-        if (commandLine.hasOption(CommandLine.HELP_ARGUMENT) || commandLine.hasOption('h')) {
+        if (commandLine.hasOption(HELP_ARGUMENT) || commandLine.hasOption('h')) {
             printCommandHelp(console)
             return true
         }
@@ -141,7 +141,7 @@ class StatsCommand implements ProjectCommand {
             output.println '| Totals                         | ' + totalFiles.toString().padLeft(10, ' ') + ' | ' + totalLOC.toString().padLeft(10, ' ') + ' | '
             output.println '+--------------------------------+------------+------------+\n'
 
-            console.addStatus("About your application's environment")
+            console.addStatus("About your application's code statistics (KLOCs, etc)")
             console.out.println(sw.toString())
 
             return true
