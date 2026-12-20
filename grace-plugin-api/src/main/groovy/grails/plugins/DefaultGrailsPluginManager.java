@@ -1,5 +1,5 @@
 /*
- * Copyright 2004-2025 the original author or authors.
+ * Copyright 2004-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -449,7 +449,7 @@ public class DefaultGrailsPluginManager extends AbstractGrailsPluginManager {
 
         if (pluginGrailsVersion == null || pluginGrailsVersion.contains("@")) {
             if (logger.isDebugEnabled()) {
-                logger.debug("Plugin grailsVersion is null or containing '@'. Compatibility check skipped.");
+                logger.debug("Plugin [" + plugin.getName() + "] grailsVersion is null or containing '@'. Compatibility check skipped.");
             }
             return true;
         }
@@ -464,7 +464,7 @@ public class DefaultGrailsPluginManager extends AbstractGrailsPluginManager {
 
         if (pluginMinGrailsVersion.equals("*")) {
             if (logger.isDebugEnabled()) {
-                logger.debug("grailsVersion not formatted as expected, unable to determine compatibility.");
+                logger.debug("Plugin [" + plugin.getName() + "] grailsVersion not formatted as expected, unable to determine compatibility.");
             }
             return false;
         }
