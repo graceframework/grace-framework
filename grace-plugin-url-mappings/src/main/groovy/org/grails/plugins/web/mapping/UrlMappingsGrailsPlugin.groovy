@@ -1,5 +1,5 @@
 /*
- * Copyright 2004-2025 the original author or authors.
+ * Copyright 2004-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -37,6 +37,7 @@ class UrlMappingsGrailsPlugin extends Plugin implements PriorityOrdered {
     def watchedResources = ['file:./grails-app/controllers/*UrlMappings.groovy',
                             'file:./app/controllers/*UrlMappings.groovy']
 
+    def grailsVersion = '2024.0.0 > *'
     def version = GrailsUtil.getGrailsVersion()
     def dependsOn = [core: version]
     def loadAfter = ['controllers']
