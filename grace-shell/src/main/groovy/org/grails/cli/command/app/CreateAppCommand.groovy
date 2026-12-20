@@ -218,7 +218,7 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
         GrailsConsole console = executionContext.console
         CommandLine commandLine = executionContext.commandLine
 
-        if (commandLine.hasOption(CommandLine.HELP_ARGUMENT) || commandLine.hasOption('h')) {
+        if (commandLine.hasOption(HELP_ARGUMENT) || commandLine.hasOption('h')) {
             printCommandHelp(executionContext.console)
             return true
         }
@@ -517,18 +517,27 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
         if (requestedFeatures != null && requestedFeatures.size() > 0) {
             List<String> allFeatureNames = profile.features*.name
             Collection<String> validFeatureNames = requestedFeatures.intersect(allFeatureNames)
-            requestedFeatures.removeAll(allFeatureNames)
-            requestedFeatures.each { String invalidFeature ->
-                List<String> possibleSolutions = allFeatureNames.findAll {
-                    it.substring(0, 2) == invalidFeature.substring(0, 2)
-                }
-                StringBuilder warning = new StringBuilder("Feature ${invalidFeature} does not exist in the profile ${profile.name}!")
-                if (possibleSolutions) {
-                    warning.append(' Possible solutions: ')
-                    warning.append(possibleSolutions.join(', '))
-                }
-                console.warn(warning.toString())
+            List<String> invalidFeatures = requestedFeatures - allFeatureNames
+            if (invalidFeatures) {
+                console.warn("Invalid features does not exist in the profile [${profile.name}]!")
             }
+            invalidFeatures.each { String invalidFeature ->
+                String prefix = invalidFeature.take(2)
+                List<String> possibleSolutions = allFeatureNames.findAll { String feature ->
+                    feature.startsWith(prefix)
+                }
+                StringBuilder warning = new StringBuilder()
+                if (possibleSolutions) {
+                    warning.append('  Possible features: ')
+                           .append(possibleSolutions.join(', '))
+                           .append(" for '${invalidFeature}'")
+                }
+                console.log(warning.toString())
+            }
+            if (invalidFeatures) {
+                console.println()
+            }
+
             features = (profile.features.findAll { Feature f -> validFeatureNames.contains(f.name) } + profile.requiredFeatures).unique()
         }
         else if (requestedFeatures != null && requestedFeatures.size() == 0) {
