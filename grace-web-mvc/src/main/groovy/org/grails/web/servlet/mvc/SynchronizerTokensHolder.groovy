@@ -1,5 +1,5 @@
 /*
- * Copyright 2004-2023 the original author or authors.
+ * Copyright 2004-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,6 +25,7 @@ import groovy.transform.CompileStatic
  * A token used to handle double-submits.
  *
  * @author Graeme Rocher
+ * @author Michael Yan
  * @since 1.1
  */
 @CompileStatic
@@ -72,7 +73,16 @@ class SynchronizerTokensHolder implements Serializable {
     }
 
     boolean isEmpty() {
-        currentTokens.isEmpty() || currentTokens.every { String url, Set<UUID> uuids -> uuids.isEmpty() }
+        if (currentTokens.isEmpty()) {
+            return true
+        }
+        for (Map.Entry entry : currentTokens) {
+            Set<UUID> uuids = (Set<UUID>) entry.value
+            if (uuids.isEmpty()) {
+                return true
+            }
+        }
+        return false
     }
 
     protected Set<UUID> getTokens(String url) {
