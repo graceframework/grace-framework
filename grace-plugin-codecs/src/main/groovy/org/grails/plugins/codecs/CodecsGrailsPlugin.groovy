@@ -35,6 +35,7 @@ import org.grails.encoder.impl.RawCodec
  */
 class CodecsGrailsPlugin extends Plugin implements PriorityOrdered {
 
+    def grailsVersion = '2024.0.0 > *'
     def version = GrailsUtil.getGrailsVersion()
     def dependsOn = [core: version]
     def watchedResources = ['file:./@appPath@/utils/**/*Codec.groovy']

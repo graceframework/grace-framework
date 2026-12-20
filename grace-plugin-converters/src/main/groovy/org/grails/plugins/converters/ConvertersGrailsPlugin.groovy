@@ -1,5 +1,5 @@
 /*
- * Copyright 2004-2024 the original author or authors.
+ * Copyright 2004-2026 the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -33,6 +33,7 @@ import org.grails.plugins.codecs.XMLCodec
  */
 class ConvertersGrailsPlugin extends Plugin implements PriorityOrdered {
 
+    def grailsVersion = '2024.0.0 > *'
     def version = GrailsUtil.getGrailsVersion()
     def observe = ['controllers']
     def dependsOn = [controllers: version]
