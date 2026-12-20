@@ -62,7 +62,7 @@ class CreateAppCommandSpec extends Specification {
         then:
         features.size() == 1
         features[0] == bar
-        sps.toString() == "Warning |\nFeature foo does not exist in the profile web!\n"
+        sps.toString() == "Warning |\nInvalid features does not exist in the profile [web]!\n\n"
     }
 
     void "test evaluateFeatures - multiple, all valid"() {
@@ -105,7 +105,26 @@ class CreateAppCommandSpec extends Specification {
 
         then:
         features.size() == 0
-        sps.toString() == "Warning |\nFeature mongo does not exist in the profile web! Possible solutions: mongodb\n"
+        sps.toString() == "Warning |\nInvalid features does not exist in the profile [web]!\n  Possible features: mongodb for 'mongo'\n"
+    }
+
+    void "test evaluateFeatures single-character unknown features"() {
+        given:
+        Feature bar = Mock(Feature) {
+            2 * getName() >> "async"
+        }
+        Profile profile = Mock(Profile) {
+            1 * getName() >> "web"
+            2 * getFeatures() >> [bar]
+            1 * getRequiredFeatures() >> []
+        }
+
+        when:
+        Iterable<Feature> features = new CreateAppCommand().evaluateFeatures(profile, ['a'], [], GrailsConsole.instance)
+
+        then:
+        features.size() == 0
+        sps.toString() == "Warning |\nInvalid features does not exist in the profile [web]!\n  Possible features: async for 'a'\n"
     }
 
     class StringPrintStream extends StringMessagePrintStream {
