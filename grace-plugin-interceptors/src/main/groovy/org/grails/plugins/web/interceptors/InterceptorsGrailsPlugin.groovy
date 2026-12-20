@@ -36,7 +36,7 @@ import grails.util.GrailsUtil
 class InterceptorsGrailsPlugin extends Plugin implements PriorityOrdered {
 
     def version = GrailsUtil.getGrailsVersion()
-    def grailsVersion = '2024.0.0 > *'
+    def grailsVersion = '2025.0.0 > *'
     def dependsOn = [controllers: version, urlMappings: version]
     def loadAfter = ['controllers']
     def watchedResources = ['file:./@appPath@/controllers/**/*Interceptor.groovy']

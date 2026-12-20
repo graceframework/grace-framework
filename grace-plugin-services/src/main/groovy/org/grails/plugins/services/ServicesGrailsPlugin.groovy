@@ -40,7 +40,7 @@ import org.grails.core.exceptions.GrailsConfigurationException
 @Slf4j
 class ServicesGrailsPlugin extends Plugin implements PriorityOrdered {
 
-    def grailsVersion = '2024.0.0 > *'
+    def grailsVersion = '2025.0.0 > *'
     def version = GrailsUtil.getGrailsVersion()
     def loadAfter = ['hibernate']
 

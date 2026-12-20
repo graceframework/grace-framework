@@ -28,7 +28,7 @@ import grails.util.GrailsUtil
 class FieldsGrailsPlugin extends Plugin {
 
     def version = GrailsUtil.getGrailsVersion()
-    def grailsVersion = '2024.0.0 > *'
+    def grailsVersion = '2025.0.0 > *'
 
     def loadAfter = ['domainClass']
     def title = 'Grace Fields Plugin'

@@ -24,7 +24,7 @@ import grails.util.GrailsUtil
 class GebGrailsPlugin extends Plugin {
 
     def version = GrailsUtil.getGrailsVersion()
-    def grailsVersion = '2024.0.0 > *'
+    def grailsVersion = '2025.0.0 > *'
     def title = 'Grace Geb Plugin'
     def description = 'Plugin that adds Geb functional testing code generation features.'
 

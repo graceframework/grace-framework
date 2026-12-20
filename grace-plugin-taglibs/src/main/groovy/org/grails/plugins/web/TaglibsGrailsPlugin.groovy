@@ -43,7 +43,7 @@ import org.grails.taglib.TagLibraryMetaUtils
  */
 class TaglibsGrailsPlugin extends Plugin implements Ordered {
 
-    def grailsVersion = "2024.0.0 > *"
+    def grailsVersion = '2025.0.0 > *'
     def version = GrailsUtil.getGrailsVersion()
     def dependsOn = [core: GrailsUtil.getGrailsVersion()]
 

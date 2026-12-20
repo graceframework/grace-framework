@@ -44,7 +44,7 @@ import org.grails.spring.beans.support.PropertiesEditor
  */
 class CoreGrailsPlugin extends Plugin implements PriorityOrdered {
 
-    def grailsVersion = '2024.0.0 > *'
+    def grailsVersion = '2025.0.0 > *'
     def version = GrailsUtil.getGrailsVersion()
     def watchedResources = ['file:./@appPath@/conf/spring/resources.xml',
                             'file:./@appPath@/conf/spring/resources.groovy',

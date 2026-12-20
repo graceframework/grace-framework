@@ -24,7 +24,7 @@ import grails.util.GrailsUtil
 class CacheGrailsPlugin extends Plugin {
 
     def version = GrailsUtil.getGrailsVersion()
-    def grailsVersion = '2024.0.0 > *'
+    def grailsVersion = '2025.0.0 > *'
     def observe = ['controllers', 'services']
     def loadAfter = ['controllers', 'services']
     def title = 'Grace Cache Plugin'

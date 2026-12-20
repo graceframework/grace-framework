@@ -30,7 +30,7 @@ import grails.util.GrailsUtil
 class DataBindingGrailsPlugin extends AbstractDataBindingGrailsPlugin implements PriorityOrdered {
 
     def version = GrailsUtil.getGrailsVersion()
-    def grailsVersion = '2024.0.0 > *'
+    def grailsVersion = '2025.0.0 > *'
     def title = 'Grace Data Binding Plugin'
 
     @Override

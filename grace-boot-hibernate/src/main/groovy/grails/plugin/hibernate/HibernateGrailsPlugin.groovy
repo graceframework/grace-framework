@@ -38,7 +38,7 @@ import org.grails.config.PropertySourcesConfig
 class HibernateGrailsPlugin extends Plugin {
 
     def version = GrailsUtil.getGrailsVersion()
-    def grailsVersion = '2024.0.0 > *'
+    def grailsVersion = '2025.0.0 > *'
 
     def title = 'Grace Data Hibernate'
     def description = 'Provides integration between Grace and Hibernate through GORM'

@@ -40,7 +40,7 @@ class ControllersGrailsPlugin extends Plugin implements PriorityOrdered {
     def watchedResources = ['file:./@appPath@/controllers/**/*Controller.groovy',
                             'file:./plugins/*/@appPath@/controllers/**/*Controller.groovy']
 
-    def grailsVersion = '2024.0.0 > *'
+    def grailsVersion = '2025.0.0 > *'
     def version = GrailsUtil.getGrailsVersion()
     def observe = ['domainClass']
     def dependsOn = [core: version, i18n: version]

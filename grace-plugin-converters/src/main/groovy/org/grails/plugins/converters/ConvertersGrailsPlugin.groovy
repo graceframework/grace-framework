@@ -33,7 +33,7 @@ import org.grails.plugins.codecs.XMLCodec
  */
 class ConvertersGrailsPlugin extends Plugin implements PriorityOrdered {
 
-    def grailsVersion = '2024.0.0 > *'
+    def grailsVersion = '2025.0.0 > *'
     def version = GrailsUtil.getGrailsVersion()
     def observe = ['controllers']
     def dependsOn = [controllers: version]

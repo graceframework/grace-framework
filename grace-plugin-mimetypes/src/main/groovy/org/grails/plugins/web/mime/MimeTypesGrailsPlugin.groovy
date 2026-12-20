@@ -32,7 +32,7 @@ import grails.util.GrailsUtil
 class MimeTypesGrailsPlugin extends Plugin {
 
     def version = GrailsUtil.getGrailsVersion()
-    def grailsVersion = '2024.0.0 > *'
+    def grailsVersion = '2025.0.0 > *'
     def title = 'MimeTypes Plugin'
     def description = 'Provides content negotiation capabilities via a new withFormat method on controllers.'
 

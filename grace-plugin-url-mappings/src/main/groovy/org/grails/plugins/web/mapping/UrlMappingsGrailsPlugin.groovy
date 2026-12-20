@@ -36,7 +36,7 @@ class UrlMappingsGrailsPlugin extends Plugin implements PriorityOrdered {
 
     def watchedResources = ['file:./@appPath@/controllers/*UrlMappings.groovy']
 
-    def grailsVersion = '2024.0.0 > *'
+    def grailsVersion = '2025.0.0 > *'
     def version = GrailsUtil.getGrailsVersion()
     def dependsOn = [core: version]
     def loadAfter = ['controllers']

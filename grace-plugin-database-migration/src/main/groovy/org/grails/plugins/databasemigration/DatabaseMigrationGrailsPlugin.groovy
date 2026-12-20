@@ -28,7 +28,7 @@ import org.grails.plugins.databasemigration.liquibase.GroovyChangeLogParser
 class DatabaseMigrationGrailsPlugin extends Plugin {
 
     def version = GrailsUtil.getGrailsVersion()
-    def grailsVersion = '2024.0.0 > *'
+    def grailsVersion = '2025.0.0 > *'
     def title = 'Grace Database Migration Plugin'
 
     @Override

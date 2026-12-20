@@ -28,7 +28,7 @@ import grails.util.GrailsUtil
 class ScaffoldingGrailsPlugin extends Plugin {
 
     def version = GrailsUtil.getGrailsVersion()
-    def grailsVersion = '2024.0.0 > *'
+    def grailsVersion = '2025.0.0 > *'
     def title = 'Scaffolding Plugin'
     def description = 'Plugin that generates scaffolded controllers and views for a Grace application.'
 
