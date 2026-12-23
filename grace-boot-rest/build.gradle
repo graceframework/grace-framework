@@ -8,7 +8,4 @@ dependencies {
     api project(":grace-plugin-rest")
     api project(":grace-plugin-url-mappings")
     api project(":grace-web")
-
-    api libs.grace.views.json
-    api libs.grace.views.markup
 }
