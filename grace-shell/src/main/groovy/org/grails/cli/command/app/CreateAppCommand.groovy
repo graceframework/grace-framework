@@ -232,18 +232,26 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
 
         if (!commandLine.hasOption(ENABLE_PREVIEW_FLAG)) {
             List<String> validAliases = this.description.flags.collect {it.aliases }
-            commandLine.undeclaredOptions.each { String key, Object value ->
-                if (!key.startsWith('skip-') && !validAliases.contains(key) && !validFlags.contains(key)) {
-                    List possibleSolutions = validFlags.findAll { String flag ->
-                        flag.substring(0, 2) == key.substring(0, 2)
-                    }
-                    StringBuilder warning = new StringBuilder("Unrecognized flag: ${key}.")
-                    if (possibleSolutions) {
-                        warning.append(' Possible solutions: ')
-                        warning.append(possibleSolutions.join(', '))
-                    }
-                    console.warn(warning.toString())
+            Map<String, Object> invalidFlags = commandLine.undeclaredOptions.findAll { String key, Object value ->
+                !key.startsWith('skip-') && !validAliases.contains(key) && !validFlags.contains(key)
+            }
+            if (invalidFlags) {
+                console.warn("Invalid flags")
+            }
+            invalidFlags.each { String key, Object value ->
+                String prefix = key.take(2)
+                List<String> possibleSolutions = validFlags.findAll { String flag ->
+                    flag.startsWith(prefix)
                 }
+                StringBuilder warning = new StringBuilder("Unrecognized flag: '${key}'.")
+                if (possibleSolutions) {
+                    warning.append(' Possible solutions: ')
+                           .append(possibleSolutions.join(', '))
+                }
+                console.log(warning.toString())
+            }
+            if (invalidFlags) {
+                console.println()
             }
         }
 
