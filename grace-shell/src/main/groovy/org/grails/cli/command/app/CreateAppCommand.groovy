@@ -29,7 +29,6 @@ import groovy.text.Template
 import groovy.text.TemplateEngine
 import groovy.transform.CompileDynamic
 import groovy.transform.CompileStatic
-import groovy.transform.TypeCheckingMode
 import org.apache.tools.ant.BuildLogger
 import org.apache.tools.ant.MagicNames
 import org.apache.tools.ant.Project
@@ -591,7 +590,7 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
         File postGenProjectScript = new File(profileHooksDir, 'post_gen_project.groovy')
 
         if (preGenProjectScript.exists()) {
-            applyProfileHooks(ant, console, appName, preGenProjectScript, projectTargetDirectory, verbose, quiet)
+            applyProfileHooks(ant, console, profileInstance, appName, preGenProjectScript, projectTargetDirectory, verbose, quiet)
         }
 
         for (Profile p : profiles) {
@@ -653,7 +652,7 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
         replaceBuildTokens(ant, variables, projectTargetDirectory)
 
         if (postGenProjectScript.exists()) {
-            applyProfileHooks(ant, console, appName, postGenProjectScript, projectTargetDirectory, verbose, quiet)
+            applyProfileHooks(ant, console, profileInstance, appName, postGenProjectScript, projectTargetDirectory, verbose, quiet)
         }
     }
 
@@ -1000,9 +999,22 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
     }
 
     @CompileDynamic
-    protected void applyProfileHooks(GrailsConsoleAntBuilder ant, GrailsConsole console,
+    protected void applyProfileHooks(GrailsConsoleAntBuilder ant, GrailsConsole console, Profile profileInstance,
                                      String appName, File script, File projectTargetDirectory,
                                      boolean verbose, boolean quiet) {
+        List<Profile> profiles = this.profileRepository.getProfileAndDependencies(profileInstance)
+
+        List<File> profileJars = new ArrayList<>()
+        for (Profile profile : profiles) {
+            URL url = profile.profileDir.URL
+            if (url && url.protocol == 'jar') {
+                File jarFile = IOUtils.findJarFile(url)
+                if (jarFile.exists()) {
+                    profileJars.add(jarFile)
+                }
+            }
+        }
+
         if (!quiet) {
             console.addStatus('Applying Profile Hooks')
             console.println()
@@ -1021,6 +1033,21 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
         if (quiet) {
             console.updateStatus('Apply Profile Hook: ' + script.canonicalPath)
         }
+
+        String graceHome = System.getenv('GRACE_HOME')
+        if (new File(graceHome).exists()) {
+            ant.path(id: 'grace.lib.path') {
+                fileset(dir: graceHome + File.separator + 'dist', includes: '**/*.jar')
+                fileset(dir: graceHome + File.separator + 'lib', includes: '**/*.jar')
+            }
+        }
+
+        ant.path(id: 'grace.profile.path') {
+            profileJars.each {
+                pathelement(location: it.absolutePath)
+            }
+        }
+
         ant.groovy(src: script)
 
         if (!verbose || quiet) {
@@ -1559,6 +1586,7 @@ group """
         variables['grace.app.group'] = groupName
         variables['grace.app.features'] = features*.name?.join(',')
         variables['grace.app.template'] = template ?: ''
+        variables['grace.home'] = System.getenv('GRACE_HOME')
 
         variables
     }
