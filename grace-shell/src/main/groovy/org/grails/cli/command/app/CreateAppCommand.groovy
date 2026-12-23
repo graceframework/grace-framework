@@ -1082,6 +1082,7 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
     @CompileDynamic
     protected void replaceBuildTokens(GrailsConsoleAntBuilder ant, Map<String, String> variables, File targetDirectory) {
         // Replace Gradle build tokens first, then replace the others
+        ant.setLoggerLevel(Project.MSG_ERR)
         ant.replace(dir: targetDirectory) {
             replacefilter {
                 replacetoken('@buildRepositories@')
@@ -1110,6 +1111,7 @@ class CreateAppCommand extends ArgumentCompletingCommand implements ProfileRepos
                 }
             }
         }
+        ant.setLoggerLevel(Project.MSG_INFO)
     }
 
     @CompileDynamic
