@@ -100,7 +100,23 @@ class GradleDependency implements Comparable<GradleDependency> {
     @Override
     int compareTo(GradleDependency d) {
         int s = this.scope <=> d.scope
-        (s == 0) ? this.dependency <=> d.dependency : s
+        if (s) {
+            return s
+        }
+        else {
+            int ind = dependency.indexOf(':')
+            String group = dependency.substring(0, ind)
+            String artifact = dependency.substring(ind + 1, dependency.length())
+
+            String otherDependency = d.dependency
+            int otherInd = otherDependency.indexOf(':')
+            String otherGroup = otherDependency.substring(0, otherInd)
+            String otherArtifact = otherDependency.substring(otherInd + 1, otherDependency.length())
+
+            int g = group <=> otherGroup
+            int a = artifact <=> otherArtifact
+            return g ? g : a
+        }
     }
 
 }
