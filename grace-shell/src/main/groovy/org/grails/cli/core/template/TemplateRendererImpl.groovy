@@ -80,7 +80,7 @@ class TemplateRendererImpl implements TemplateRenderer, ProfileRepositoryAware {
     @Override
     @CompileDynamic
     void render(Map<String, Object> namedArguments) {
-        if (namedArguments?.template && namedArguments?.destination) {
+        if (namedArguments?.template != null && namedArguments?.destination != null) {
             def templateArg = namedArguments.template
             def template = templateArg instanceof Resource ? templateArg : template(templateArg)
             boolean overwrite = namedArguments.overwrite as Boolean ?: false
