@@ -1,7 +1,7 @@
 [plugins]
 
 [profiles]
-base = "2025.0.0-M1"
+base = "2025.0.0-RC1"
 plugin = "2025.0.0-M1"
 profile = "2025.0.0-M1"
 rest-api = "2025.0.0-M1"
