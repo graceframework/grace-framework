@@ -3,7 +3,7 @@
 [profiles]
 base = "2024.2.2"
 plugin = "2024.2.2"
-profile = "2024.2.1"
+profile = "2024.2.2"
 rest-api = "2024.2.1"
 starter = "2024.2.1"
 web = "2024.2.1"
